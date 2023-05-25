@@ -1,7 +1,7 @@
 
 # Syndiffix: Better synthetic data quality from smarter anonymization
 
-This article presents [Syndiffix](TODO: github release), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. Syndiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](mpi-sws.org) and the former [Aircloak GmbH](aircloak.com), and used in commercial settings.
+This article presents [Syndiffix](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. Syndiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](mpi-sws.org) and the former [Aircloak GmbH](aircloak.com), and used in commercial settings.
 
 Compared to [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) and [mostly.ai](https://mostly.ai/), the median performance of this early version of Syndiffix over a variety of datasets:
 
@@ -307,4 +307,3 @@ Among the features that could be safely added to Syndiffix are:
 * Accurate statistics accross the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
 In short, Syndiffix is a better basis for synthetic data, and has the potential to increase use cases for synthetic data as well as make synthetic data easier to create.
-
