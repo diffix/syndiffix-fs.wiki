@@ -105,7 +105,7 @@ A fundamental characteristic of any data anonymization is that increasing the nu
 
 The following figure gives an overview of the marginals and pairs data quality for all three methods. This is a standard Seaborn boxplot with 0, 25, 50, 75, and 100 percentile ticks plus outliers. The marginals and pairs measures were taken using the SDMetrics library for [quality reports](https://docs.sdv.dev/sdmetrics/reports/quality-report/single-table-api). The measures are for the overall marginals and pairs quality scores from SDMetrics.
 
-![overviewfig1](https://github.com/diffix/internal-strategy/assets/2162345/35b1ee2e-de8e-47c7-903b-537da767520e)
+![overviewfig1](https://github.com/diffix/syndiffix/assets/2162345/1a92ce5e-2f27-4e7e-8d83-c19c2166a81a)
 
 This table presents the median marginals and pairs scores.
 
@@ -126,7 +126,7 @@ In all of these measures, we see that Syndiffix is far more accurate than mostly
 
 To get a better sense of what these measures mean, the following figure plots the actual synthetic data for one of the 2-column datasets (`2dimAirportcluster.csv`). The black points are the original data, and the blue-green points are the synthetic data.
 
-![overviewfig2](https://github.com/diffix/internal-strategy/assets/2162345/055006e4-0a30-4139-bd9d-b686ebb6f75b)
+![overviewfig2](https://github.com/diffix/syndiffix/assets/2162345/8c1bb480-5815-499a-8209-884c8766ee80)
 
 From this we see that only a 2% or 3% difference in the quality score represents a large difference in the synthetic data quality. How much this impacts the analytic task at hand depends on the task itself, but the difference could often be important.
 
@@ -137,7 +137,7 @@ To test ML efficacy, we start by finding all of the cases where ML models over t
 
 The following plots all of the individual efficacy measures (one model on one target column) as boxplots. The plot on the right further separates the data into models for binary, categorical, and continuous columns.
 
-![overviewfig3](https://github.com/diffix/internal-strategy/assets/2162345/0ad01f91-a342-4b0a-a1df-1464beeda675)
+![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/e4af83fb-976c-4375-b37e-83fcbfb612b8)
 
 The following table gives the median ML efficacy score and the improvement of Syndiffix compared to the other methods.
 
@@ -153,7 +153,7 @@ There are two things to note about these results. First, mostly.ai performs abou
 
 While the median score of mostly.ai is better than Syndiffix, an important question is whether, for any given model, mostly.ai will always be better than Syndiffix. The following scatterplot compares the Syndiffix and mostly.ai ML efficacy score for each model. (The red line shows where Syndiffix equals mostly.ai.)
 
-![overviewfig4](https://github.com/diffix/internal-strategy/assets/2162345/806fcd23-bf56-4642-acc3-9b3e113c6950)
+![overviewfig4](https://github.com/diffix/syndiffix/assets/2162345/e699878f-6744-444e-abb9-de958d691757)
 
 What we see is that Syndiffix often scores better than mostly.ai. In 28% of the models (98 out of 350 total), Syndiffix scored better than mostly.ai. On the other hand, if we restrict ourselves to only those models where either mostly.ai or Syndiffix scored at least 0.8, then Syndiffix scores better in only 17% of the models (31 of 179).
 
@@ -163,13 +163,13 @@ Nevertheless, at a minimum, this suggests that there are cases where, for ML mod
 
 Boxplots of the execution times are shown here, for 2-column, 8-column, and real datasets. Execution times are measured from after the original data is uploaded to before the synthesized data is downloaded. Note the log scale.
 
-![overviewfig5](https://github.com/diffix/internal-strategy/assets/2162345/252f0532-b8c6-4eea-950b-3763a8de0657)
+![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/df5792ec-8fff-45f8-9769-3e0fff8e383e)
 
 Across datasets sets of different sizes and shapes, Syndiffix is consistently almost an order of magnitude faster than mostly.ai, and two orders of magnitude faster than CTGAN.
 
 As the following scatterplot comparing Syndiffix and mostly.ai execution times shows, Syndiffix' speed advantage is consistent across time scales.
 
-![overviewfig6](https://github.com/diffix/internal-strategy/assets/2162345/3e70ab96-6ab7-4a88-bf36-24ebdf60ca45)
+![overviewfig6](https://github.com/diffix/syndiffix/assets/2162345/59acf918-7777-4bf8-bde0-cfd515c431c3)
 
 > (It is on our TODO list to add memory usage measures.)
 
@@ -235,7 +235,7 @@ At the core of Syndiffix are two main operations:
 
 The first operation doesn't scale well with the number of columns, and so the find-aggregates-generate-microdata functions are embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension tables. It finds aggregates and generates microdata for each of the lower-dimension tables, and then stitches the microdata tables together to create the complete synthetic data table.
 
-![overviewfig8](https://github.com/diffix/internal-strategy/assets/2162345/c5bdc380-4201-40c5-97cf-046ff591f038)
+![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/52408387-555a-4f5a-ba37-508afc119ff3)
 
 ### Finding good aggregates
 
@@ -247,7 +247,7 @@ To discover good aggregates for a pair of columns (two dimensions), a 4-branch t
 
 In order to assign values proportional to the 2-dimensional aggregates, but with better precision than the 2-dimensional aggregate allows by itself, we use information from both the 2-dimensional tree and the corresponding 1-dimensional trees. This is illustrated in the example below.
 
-![overviewfig7](https://github.com/diffix/internal-strategy/assets/2162345/cfd3d4c6-ba4f-4409-8181-cbd9038f3605)
+![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/8f19e0c1-42fb-49b6-aab5-55ceba0ccbf8)
 
 This figure shows portions of a 2-dimensional tree for columns C1 and C2, and the corresponding 1-dimensional trees for C1 and C2. We know from the 2-dimensional node on the left that we want to assign 42 rows (noisy count) to C1 range 0-4, and C2 range 24-32. In the absence of information from the 1-dimensional trees, one would simply assign values uniformly across the two ranges. However, from the C1 tree, we can see that values are assigned to range 0-2 with higher probability (76%) than to range 2-4 (24%). Likewise we learn from the C2 tree that assignments to C2 range 24-28 are more likely than to 28-32. We can therefore use the more precise 1-dimensional information to *refine* the 2-dimensional node into four 2-dimensional nodes with better precision.
 
