@@ -48,7 +48,7 @@ We start by looking at the performance of SynDiffix V1, and compare it with two 
 
 We use the open source [SDV (Synthetic Data Vault)](https://docs.sdv.dev/sdv/) [implementation of CTGAN](https://docs.sdv.dev/sdv/single-table-data/modeling/synthesizers/ctgansynthesizer) from [Datacebo](https://datacebo.com). Note that we also tested other synthesizers from SDV, including Gaussian Copula, Copula GAN, and TVAE. We found CTGAN to be consistently the best of these (with TVAE a close second), and so show only results for CTGAN.
 
-We use the commercial product [mostly.ai](https://mostly.ai) partly from convenience: they offer a free service. However, mostly.ai performs substantially and consistently better than CTGAN. Mostly.ai has received a total of $33M in funding and has roughly 50 employees.
+We use the commercial product [mostly.ai](https://mostly.ai) partly from convenience: they offer a free service. However, mostly.ai performs substantially and consistently better than CTGAN. Mostly.ai has received a total of $33M in funding and has roughly 40 employees.
 
 CTGAN and SynDiffix were executed on the same hardware. mostly.ai was executed on mostly.ai servers.
 
@@ -266,4 +266,5 @@ Among the features that could be safely added to SynDiffix are:
 * Accurate statistics accross the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
 In short, SynDiffix is a better basis for synthetic data, and has the potential to increase use cases for synthetic data as well as make synthetic data easier to create.
+
 
