@@ -7,7 +7,7 @@ This is Part 2 of the article presenting [SynDiffix
 V1](https://github.com/diffix/syndiffix), a new approach to creating
 statistically-accurate and strongly anonymous synthetic data from structured
 data. (Part 1 is
-[here](syndiffix:-better-synthetic-data-quality-from-smarter-anonymization))
+[here](syndiffix--better-synthetic-data-quality-from-smarter-anonymization))
 
 This part describes in greater detail how SynDiffix exploits Diffix to produce
 high-quality, strongly-anonymous synthetic data.
