@@ -32,7 +32,7 @@ We cannot overemphasize this second point. The ability to safely get multiple di
 
 Indeed, SynDiffix' anonymization is strong enough that opening a SynDiffix query interface to the public is a realistic possibility. 
 
-SynDiffix' smarter anonymization lays the foundation for substantial improvements over version 1 presented here. Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and are confident that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
+SynDiffix' smarter anonymization lays the foundation for [substantial improvements over version 1](#improvements-and-other-features) presented here. Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and are confident that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
 
 In the following sections, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), describe its [underlying anonymization principles](#diffix-anonymization) (Diffix) and [how it synthesizes data](#syndiffix-over-diffix), briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
 
