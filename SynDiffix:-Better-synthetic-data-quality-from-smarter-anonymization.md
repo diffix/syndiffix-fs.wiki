@@ -184,7 +184,7 @@ Across datasets sets of different sizes and shapes, SynDiffix is consistently al
 
 As the following scatterplot comparing SynDiffix and mostly.ai execution times shows, SynDiffix' speed advantage is consistent across time scales.
 
-![overviewfig6](https://github.com/diffix/syndiffix/assets/2162345/59acf918-7777-4bf8-bde0-cfd515c431c3)
+![overviewfig6](https://github.com/diffix/syndiffix/assets/2162345/b1658383-f7d3-4644-82bb-c72628f4c744)
 
 > (It is on our TODO list to add memory usage measures.)
 
