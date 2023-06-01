@@ -172,7 +172,7 @@ While the median score of mostly.ai is better than SynDiffix, an important quest
 
 What we see is that SynDiffix often scores better than mostly.ai. In 26% of the models (46 out of 178 total), SynDiffix scored better than mostly.ai. If we restrict ourselves to only those models where either mostly.ai or SynDiffix scored at least 0.8, the percentage is about the same (27%, or 44 out of 164 total).
 
-Nevertheless, at a minimum, this suggests that there are cases where, for ML modeling use cases, it makes sense to synthesize with SynDiffix rather than mostly.ai. As of this writing we don't have a particularly good understanding of why SynDiffix performs poorly or well for ML modeling. Our first version uses simple ideas, and we believe that there is considerable room for improvement.
+This suggests that there are cases where, for ML modeling use cases, it makes sense to synthesize with SynDiffix rather than mostly.ai. As of this writing we don't have a particularly good understanding of why SynDiffix performs poorly or well for ML modeling. Our first version uses simple ideas, and we believe that there is considerable room for improvement.
 
 ### Execution time
 
