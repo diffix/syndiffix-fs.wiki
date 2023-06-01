@@ -168,7 +168,7 @@ Mostly.ai performs about 30% better than SynDiffix, which in turns performs abou
 
 While the median score of mostly.ai is better than SynDiffix, an important question is whether, for any given model, mostly.ai is always better than SynDiffix. The following scatterplot compares the SynDiffix and mostly.ai ML efficacy score for each model. (The red line shows where SynDiffix equals mostly.ai.)
 
-![overviewfig4](https://github.com/diffix/syndiffix/assets/2162345/e699878f-6744-444e-abb9-de958d691757)
+![overviewfig4](https://github.com/diffix/syndiffix/assets/2162345/76a3b8ff-8d00-4250-a3fa-2a6d63952bbd)
 
 What we see is that SynDiffix often scores better than mostly.ai. In 26% of the models (46 out of 178 total), SynDiffix scored better than mostly.ai. If we restrict ourselves to only those models where either mostly.ai or SynDiffix scored at least 0.8, the percentage is about the same (27%, or 44 out of 164 total).
 
