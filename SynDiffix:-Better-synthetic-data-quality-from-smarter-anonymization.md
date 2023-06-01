@@ -178,7 +178,7 @@ This suggests that there are cases where, for ML modeling use cases, it makes se
 
 Boxplots of the execution times are shown here, for 2-column, 8-column, and real datasets. Execution times are measured from after the original data is loaded to before the synthesized data is output. Note the log scale.
 
-![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/df5792ec-8fff-45f8-9769-3e0fff8e383e)
+![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/9eb2c411-cea1-4df0-a2db-02d44eeac0ce)
 
 Across datasets sets of different sizes and shapes, SynDiffix is consistently almost an order of magnitude faster than mostly.ai, and two orders of magnitude faster than CTGAN.
 
