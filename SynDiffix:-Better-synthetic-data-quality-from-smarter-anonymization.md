@@ -22,9 +22,9 @@ The following table shows how the median scores for SynDiffix compare to CTGAN a
 
 These improvements are possible because, compared to existing approaches to synthetic data, the anonymization principles behind SynDiffix are both fundamentally more sound and better integrated into the data synthesis architecture.
 
-Besides these performance improvements, SynDiffix (using Diffix anonymization mechanisms) has stronger anonymity in-so-far-as there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing thorough analyses of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai: we believe that all three methods can be regarded as anonymous by GDPR criteria.
+Besides these performance improvements, SynDiffix (using Diffix anonymization mechanisms) has stronger anonymity in-so-far-as there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing [thorough analyses](https://arxiv.org/abs/2201.04351) of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai: we believe that all three methods can be regarded as anonymous by GDPR criteria.
 
-This better anonymization leads to two important advantages:
+These better anonymization principles lead to two important advantages:
 
 1. For any given synthesis operation, SynDiffix is able to better push the boundaries of accuracy while remaining strongly anonymous. It is able to make fine-grained adjustments to precision and noise in different parts of the data to maximize accuracy.
 2. It safely allows multiple different synthesis operations over the same data. SynDiffix remains anonymous even with multiple synthesis operations over different combinations of columns or different, overlapping ranges of the data, or for that matter repeated instances of the same synthesis operation.
@@ -33,9 +33,9 @@ We cannot overemphasize this second point. The ability to safely get multiple di
 
 Indeed, SynDiffix' anonymization is strong enough that opening a SynDiffix query interface to the public is a realistic possibility. 
 
-SynDiffix' smarter anonymization lays the foundation for [substantial improvements over version 1](#improvements-and-other-features) presented here. Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and are confident that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
+SynDiffix' smarter anonymization lays the foundation for [substantial improvements over the version 1](#improvements-and-other-features). Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and believe there is a good chance that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
 
-In the following sections of Part 1, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), describe the [key anonymization concepts](syndiffix-exploits-diffix-anonymization), briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
+In the following sections of Part 1, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), describe the [key anonymization concepts](#syndiffix-exploits-diffix-anonymization), briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
 
 Note that the purpose of the measurements presented here are for making a rough comparison of SynDiffix with other state-of-the-art synthetic data. Any of the methods may or may not work well for a given use case.
 
@@ -94,7 +94,7 @@ For its column pairs quality measures, SDMetrics uses a [Correlation Similarity]
 
 The range of scores for both marginals and column pairs quality ranges from 0.0 (worst quality) to 1.0 (best quality). Note that a measure of 1.0 does not mean that the synthetic data is a perfect replica of the original data, and in particular does not necessarily imply weak anonymity.
 
-To measure ML efficacy, we split the initial dataset into randomly selected `original` and `test` datasets at a ration of 70/30. We generate a synthetic dataset from the original dataset.
+To measure ML efficacy, we split the initial dataset into randomly selected `original` and `test` datasets at a ratio of 70/30. We generate a synthetic dataset from the original dataset.
 
 SDMetrics measures ML efficacy by training an ML model over the synthetic data, and then measuring how well the model performs over the test dataset. SDMetrics supports four models for binary classification, two models for multiclass classification (categorical data), and two models for regressions (continuous data). They are described [here](https://docs.sdv.dev/sdmetrics/metrics/metrics-in-beta/ml-efficacy-single-table).
 
@@ -163,7 +163,7 @@ Mostly.ai efficacy score is twice as accurate as SynDiffix', which is in turn tw
 
 ### Execution time
 
-Boxplots of the execution times are shown here, for 2-column, 8-column, and real datasets. Execution times are measured from after the original data is loaded to before the synthesized data is output. Note the log scale.
+Boxplots of the execution times are shown here, for 2-column and real datasets. Execution times are measured from after the original data is loaded to before the synthesized data is output. Note the log scale.
 
 ![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/ca3bb9f5-dc85-4403-a868-8cb2b2fc04db)
 
@@ -182,11 +182,11 @@ Rather than release individual data points, Diffix releases *aggregates* like co
 
 To help ensure that aggregates don't reveal information about individuals, Diffix *suppresses* aggregates that pertain to too few individuals. A candidate with one or two votes (or zero votes) would simply not be mentioned. Finally, Diffix adds noise to ensure that information about individuals cannot be inferred through intersection attacks. Revealing that 1262 people voted for B, and that 1261 men voted for B allows one to infer that one woman voted for B. Instead Diffix might say that 1264 people voted for B, and that 1259 men voted for B.
 
-A simple and intuitive description of these basic mechanisms can be found on an [Open Diffix article](https://www.open-diffix.org/en/blog/diffix-elm-automates-what-statistics-offices-have-been-doing-for-decades/).
+A simple and intuitive description of these basic mechanisms can be found in this [Open Diffix article](https://www.open-diffix.org/en/blog/diffix-elm-automates-what-statistics-offices-have-been-doing-for-decades/).
 
 Diffix has other mechanisms that protect against far more sophisticated attacks, some of them involving 100s of queries. They are discussed briefly in [Part 2](syndiffix-part-2) of this article. A complete description and privacy analysis of the Elm version of Diffix is documented in [this ArXiv paper](https://arxiv.org/abs/2201.04351). The anonymity criteria used in this analysis is the same as those defined by [EU Article 29 Data Protection Working Party Opinion on Anonymization Techniques](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf), singling-out, linkability, and inference.
 
-A major drawback of Diffix is that it forces the user to find good aggregates. If a user tries to release data pertaining to too few individuals, Diffix suppresses the output. The only way to get useful data from Diffix is to request aggregates that are large enough to avoid suppression. For instance, asking for exact salaries may lead to excessive suppression, whereas asking for salaries in aggregates of $10,000 avoids suppression except for the highest salaries.
+A major drawback of Diffix (running alone, without SynDiffix) is that it forces the user to find good aggregates. If a user tries to release data pertaining to too few individuals, Diffix suppresses the output. The only way to get useful data from Diffix is to request aggregates that are large enough to avoid suppression. For instance, asking for exact salaries may lead to excessive suppression, whereas asking for salaries in aggregates of $10,000 avoids suppression except for the highest salaries.
 
 To use Diffix effectively, a user needs to explore different-sized aggregates to find a good balance between precision and distortion (suppression and noise). This process works fine, but it can be tedious and time consuming.
 
@@ -196,7 +196,7 @@ This is illustrated in the following figure. SynDiffix fits a set of aggregate b
 
 ![overviewfig9](https://github.com/diffix/syndiffix/assets/2162345/2d22445a-f9f0-49ef-a819-97f3771cc3eb)
 
-This process is repeated for combinations of columns. See [Part 2 of this article] for more details, including how to overcome scaling problems due to too many column combinations.
+This process is repeated for combinations of columns. See [Part 2](syndiffix-part-2) of this article for more details, including how to overcome scaling problems due to too many column combinations.
 
 ## SynDiffix anonymity versus GAN anonymity
 
@@ -208,19 +208,19 @@ The following figure illustrates this process (images taken from [this paper](ht
 
 This GAN approach accomplishes two important common anonymization properties:
 1. It modifies or hides rare values.
-2. It effectively adds noise in the sense that counts of categorical values, or counts of rows in a histogram of numeric values, no longer have exact counts.
+2. It effectively adds noise in the sense that counts of categorical values, or counts of rows in a histogram of numeric values, are no longer exact.
 
 These are both powerful properties, and can be found in virtually every strong anonymization system (including SynDiffix, which hides rare values through aggregation, and adds noise explicitly). For almost any practical use case, GAN-based anonymization by itself is sufficiently strong so long as over-fitting is avoided.
 
 Nevertheless, GAN-based anonymization in and of itself is not inherently anonymous. For this reason, mostly.ai for instance applies additional anonymizing mechanisms to the dataset as a pre-processing step.
 
-An example of this is what mostly.ai calls **[Extreme Sequence Length Protection](https://mostly.ai/synthetic-data-platform/features)**. This protects against revealing information about data subjects that have an extreme number of rows in an event (i.e. time-series) dataset. This could allow an attacker to infer an attribute of the data subject by observing an unusual number of rows associated with that attribute.
+An example of this is what mostly.ai calls **[Extreme Sequence Length Protection](https://mostly.ai/synthetic-data-platform/features)**. This protects against revealing information about data subjects that have an extreme number of rows in an event dataset (i.e. time-series). This could allow an attacker to infer an attribute of the data subject by observing an unusual number of rows associated with that attribute.
 
 CTGAN doesn't protect against this, and indeed in simple tests on artificial data, we could reliably run such an inference attack.
 
-Because mostly.ai checks for this globally, they can miss cases where a data subject does not have an extreme number of rows relative to the full dataset, but does have an extreme number of rows relative to a portion of the dataset. Imagine, for instance, a medical dataset covering multiple hospitals, where a data subject has an extreme number of rows relative to a given hospital, but not relative to data subjects in other hospitals. One might be able to infer an attribute of that user by looking only at synthetic data for that hospital. We could reliably run this attack against mostly.ai using artificial data.
+Because mostly.ai checks for this globally, they can miss cases where a data subject does not have an extreme number of rows relative to the full dataset, but does have an extreme number of rows relative to a portion of the dataset. Imagine, for instance, a medical dataset covering multiple hospitals, where a data subject has an extreme number of rows relative to a given hospital, but not relative to data subjects in other hospitals. One might be able to infer an attribute of that user by looking at synthetic data for that hospital. We could reliably run this attack against mostly.ai using artificial data.
 
-SynDiffix has an analogous protection mechanism, flattening. Flattening, however, is applied at every node in every tree generated by SynDiffix. As a result, a correctly configured SynDiffix is not vulnerable to any form of this attack.
+SynDiffix has an analogous protection mechanism, flattening. Flattening, however, is applied at every bin generated by SynDiffix. As a result, a correctly configured SynDiffix is not vulnerable to any form of this attack.
 
 We wish to stress that this **does not** mean that CTGAN or mostly.ai are not anonymous practically speaking. The probability that a user might run this attack for malicious purposes is exceedingly small. Such a thing would require:
 
@@ -234,13 +234,13 @@ That all these conditions would exist even once seems remote, much less exist of
 
 ## Improvements and other features
 
-Development on SynDiffix started in late 2022. In 10 months, we've gone from initial concept to a working implementation that far outperforms best-in-class commercial and open source designs in data accuracy, and comes close in ML modeling efficacy.
+Development on SynDiffix started in late 2022. In 10 months, we've gone from initial concept to a working implementation that far outperforms best-in-class commercial and open source designs in data accuracy, and is getting close in ML modeling efficacy.
 
 We've gone through a process of designing mechanisms, testing and finding issues, and re-designing. This process is by no means over. The current design is really just a snapshot in the middle of that process. The design is pretty good, but frankly some ideas are quite naive and we believe there is significant room for improvement. For each of the steps of the process (tree building, refining, dependence measuring, sub-table selection, microdata assignment, and stitching), we have ideas on how to improve the mechanism.
 
 SynDiffix' approach to anonymization makes it well-suited for adding additional features safely. A core design principle for adding new features to Diffix is that, so long as the identity of protected entities is preserved in the new feature, then the basic Diffix anonymization mechanisms (suppression, proportional sticky noise, etc.) will protect the entities.
 
-An example of this is automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as test data (without having to manually specify the structure, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). Because the underlying structure and statistics of the text is determined in an anonymized fashion, post-processing can be freely done without regard for anonymization.
+An example of this is automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as system/software testing data (without having to manually specify the structure, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). Because the underlying structure and statistics of the text is determined in an anonymized fashion, post-processing can be freely done without regard for anonymization.
 
 Among the features that could be safely added to SynDiffix are:
 
