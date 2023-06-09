@@ -165,13 +165,9 @@ Mostly.ai efficacy score is twice as accurate as SynDiffix', which is in turn tw
 
 Boxplots of the execution times are shown here, for 2-column, 8-column, and real datasets. Execution times are measured from after the original data is loaded to before the synthesized data is output. Note the log scale.
 
-![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/9eb2c411-cea1-4df0-a2db-02d44eeac0ce)
+![overviewfig5](https://github.com/diffix/syndiffix/assets/2162345/ca3bb9f5-dc85-4403-a868-8cb2b2fc04db)
 
 Across datasets sets of different sizes and shapes, SynDiffix is consistently almost an order of magnitude faster than mostly.ai, and two orders of magnitude faster than CTGAN.
-
-As the following scatterplot comparing SynDiffix and mostly.ai execution times shows, SynDiffix' speed advantage is consistent across time scales.
-
-![overviewfig6](https://github.com/diffix/syndiffix/assets/2162345/b1658383-f7d3-4644-82bb-c72628f4c744)
 
 > (It is on our TODO list to add memory usage measures.)
 
