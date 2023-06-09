@@ -2,27 +2,27 @@
 
 # Part 1: Performance, key concepts, and future enhancements
 
-This two-part article presents [SynDiffix V1](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. SynDiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](mpi-sws.org) (MPI-SWS) and the former [Aircloak GmbH](aircloak.com), and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
+This two-part article introduces [SynDiffix V1](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. SynDiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](mpi-sws.org) (MPI-SWS) and the former [Aircloak GmbH](aircloak.com), and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
 Compared to [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) and
 [mostly.ai](https://mostly.ai/), the median performance of this first version of SynDiffix over a variety of datasets:
 
 * is many times more accurate for single-column and column pair data accuracy,
 * has somewhat worse ML efficacy (better than CTGAN, worse than mostly.ai),
-* and executes one to two orders of magnitude faster.
+* and executes one and two orders of magnitude faster than CTGAN and mostly.ai respectively.
 
-The following table shows how the median scores for SynDiffix compare to CTGAN and mostly.ai:
+The following table shows how the median scores for SynDiffix compare to CTGAN and mostly.ai for the datasets we tested:
 
 | How SynDiffix compares to: | CTGAN | mostly.ai |
 | --- | --- | --- |
-| Single-column data accuracy | 15x better | 5x better |
-| Column-pair data accuracy | 45x better | 9x better |
-| ML Efficacy | 69% better | 30% worse (though often better) |
+| Single-column data accuracy | 12x better | 5x better |
+| Column-pair data accuracy | 80x better | 12x better |
+| ML Efficacy | 2x better | 2x worse |
 | Execution time | 120x faster | 9x faster |
 
 These improvements are possible because, compared to existing approaches to synthetic data, the anonymization principles behind SynDiffix are both fundamentally more sound and better integrated into the data synthesis architecture.
 
-Besides these performance improvements, SynDiffix (using Diffix anonymization mechanisms) has stronger anonymity in-so-far-as there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing thorough analyses of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai.
+Besides these performance improvements, SynDiffix (using Diffix anonymization mechanisms) has stronger anonymity in-so-far-as there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing thorough analyses of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai: we believe that all three methods can be regarded as anonymous by GDPR criteria.
 
 This better anonymization leads to two important advantages:
 
@@ -37,6 +37,8 @@ SynDiffix' smarter anonymization lays the foundation for [substantial improvemen
 
 In the following sections of Part 1, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), describe the [key anonymization concepts](syndiffix-exploits-diffix-anonymization), briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
 
+Note that the purpose of the measurements presented here are for making a rough comparison of SynDiffix with other state-of-the-art synthetic data. Any of the methods may or may not work well for a given use case.
+
 [Part 2](syndiffix-part-2) explores SynDiffix and Diffix anonymization mechanisms in more detail.
 
 ## Performance of SynDiffix V1
@@ -49,7 +51,7 @@ We use the open source [SDV (Synthetic Data Vault)](https://docs.sdv.dev/sdv/) [
 
 We use the commercial product [mostly.ai](https://mostly.ai) partly from convenience: they offer a free service. However, mostly.ai performs substantially and consistently better than CTGAN. Mostly.ai has received a total of $33M in funding and has roughly 40 employees.
 
-Mostly.ai was run with 500 epochs, the "Large" model size, and the default training size (trains on the complete dataset). CTGAN was run with the default value of 300 epochs.
+CTGAN and mostly.ai were run with the default settings (300 epochs for CTGAN, 200 epochs and the "Medium" model size for mostly.ai). Syndiffix was also run on its default settings.
 
 CTGAN and SynDiffix were executed on the same hardware. mostly.ai was executed on mostly.ai servers.
 
@@ -57,18 +59,16 @@ CTGAN and SynDiffix were executed on the same hardware. mostly.ai was executed o
 
 ### Datasets
 
-We compare the three techniques over 58 separate datasets:
+We compare the three techniques over two separate sets of data:
 
-* 15 are artificial 2-column datasets, 12 with 10K rows and 3 with 20K rows. They have a variety of continuous and categorical columns with varying marginal distributions and levels of dependence. ([Download here](https://mpi-sws.org/~francis/sampleDatasets/2columnDatasets.tar.gz))
-* 24 are artificial 8-column datasets with 10K rows, also with a variety of types, distributions, and dependence. ([Download here](https://mpi-sws.org/~francis/sampleDatasets/8columnDatasets.tar.gz))
-* 19 are based on real data taken from a variety of sources:
+* 24 artificial 2-column datasets, 12 with 7K rows and 12 with 28K rows. They have a variety of continuous and categorical columns with varying marginal distributions and levels of inter-column dependence. Each group of 12 has the same set of distributions: the only difference is the larger number of rows. These are used for marginal and pairs quality measures. ([Download here](https://mpi-sws.org/~francis/sampleDatasets/2columnDatasets.tar.gz))
+* 15 based on real data taken from a variety of sources. These are used for ML efficacy measures:
 
 | Dataset | Rows | Columns | Source |
 | --- | --- | --- | --- |
 | adult | 32561 | 15 | [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | age-weight-sex | 3205 | 3 | [Kaggle Male and Female height and weight](https://www.kaggle.com/datasets/saranpannasuriyaporn/male-female-height-and-weight) |
 | alarm | 20000 | 37 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
-| asia | 20000 | 8 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | BankChurners | 10127 | 22 | [Kaggle Bank Churners](https://www.kaggle.com/code/gilrolnik/bank-churners) |
 | census | 299285 | 41 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | census_extended | 65122 | 19 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
@@ -79,15 +79,10 @@ We compare the three techniques over 58 separate datasets:
 | insurance | 20000 | 27 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | intrusion | 494021 | 41 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | KRK_v1 | 1000 | 9 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
-| moers_bussgelder | 581429 | 12 | City of Moers, Germany (with synthesized plate numbers) |
 | news | 39644 | 59 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
-| student_placements | 215 | 17 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
-| student_placements_pii | 430 | 18 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | taxi-one-day | 440257 | 22 | NYC Taxi City Data |
 
 Each of the above datasets can be downloaded from mpi-sws.org/~francis/sampleDatasets/<dataset_name>.tar.gz.
-
-> Note that three datasets from SDV were not used, covtype, mnist12 and mnist28. Each of these datasets contain one-hot-encoded columns rather than the original pre-one-hot-encoded data. ML efficacy for SynDiffix on these tables was poor, and since in any event it would make more sense to synthesize the pre-one-hot-encoded tables, we excluded these.
 
 ### Measures
 
@@ -99,9 +94,11 @@ For its column pairs quality measures, SDMetrics uses a [Correlation Similarity]
 
 The range of scores for both marginals and column pairs quality ranges from 0.0 (worst quality) to 1.0 (best quality). Note that a measure of 1.0 does not mean that the synthetic data is a perfect replica of the original data, and in particular does not necessarily imply weak anonymity.
 
-SDMetrics measures ML efficacy by training an ML model over the synthetic data, and then measuring how well the model performs over a test dataset consisting of the original data. SDMetrics supports four models for binary classification, two models for multiclass classification (categorical data), and two models for regressions (continuous data). They are described [here](https://docs.sdv.dev/sdmetrics/metrics/metrics-in-beta/ml-efficacy-single-table).
+To measure ML efficacy, we split the initial dataset into randomly selected `original` and `test` datasets at a ration of 70/30. We generate a synthetic dataset from the original dataset.
 
-The ML efficacy scores for binary and categorical data range from 0.0 (worst) to 1.0 (100% accuracy). A score of 1.0 for continuous data also means 100% accurate, but a bad score can be arbitrarily low (less than 0.0).
+SDMetrics measures ML efficacy by training an ML model over the synthetic data, and then measuring how well the model performs over the test dataset. SDMetrics supports four models for binary classification, two models for multiclass classification (categorical data), and two models for regressions (continuous data). They are described [here](https://docs.sdv.dev/sdmetrics/metrics/metrics-in-beta/ml-efficacy-single-table).
+
+The ML efficacy scores for binary and categorical data is the [F1 test score](https://en.wikipedia.org/wiki/F-score), which combines precision and recall, and ranges from 0.0 (worst) to 1.0 (perfect). The ML efficacy score for continuous data is the [Coefficient of determination](https://en.wikipedia.org/wiki/Coefficient_of_determination). A score of 1.0 for means 100% accurate, but a bad score can be arbitrarily low (less than 0.0).
 
 ### Synthetic data samples
 
@@ -117,31 +114,32 @@ A fundamental characteristic of any data anonymization is that increasing the nu
 
 The following figure gives an overview of the marginals and pairs data quality for all three methods. This is a standard Seaborn boxplot with 0, 25, 50, 75, and 100 percentile ticks plus outliers. The marginals and pairs measures were taken using the SDMetrics library for [quality reports](https://docs.sdv.dev/sdmetrics/reports/quality-report/single-table-api). The measures are for the *overall* marginals and pairs quality scores from SDMetrics.
 
-![overviewfig1](https://github.com/diffix/syndiffix/assets/2162345/1a92ce5e-2f27-4e7e-8d83-c19c2166a81a)
+![overviewfig1](https://github.com/diffix/syndiffix/assets/2162345/fccdfc98-eb3c-4abf-84ba-d79ab6ce5794)
 
-This table presents the median marginals and pairs scores.
+This table presents the median marginals and pairs overall quality scores (for the 7k and 28k datasets combined).
 
-| Method | Median overall marginals quality | Median overall pairs quality |
+| Method | Marginal Data Quality | Pairs Data Quality |
 | --- | --- | --- |
-| CTGAN | 0.941 | 0.955 |
-| mostly.ai | 0.981 | 0.991 |
+| CTGAN | 0.958 | 0.950 |
+| mostly.ai | 0.983 | 0.992 |
 | SynDiffix | 0.996 | 0.999 |
 
-This table gives the improvement in quality of SynDiffix over CTGAN and mostly.ai measured as `(1-method_score)/(1-syndiffix_score)`, where `method_score` is the score of CTGAN or mostly.ai. As an example, a score is 0.99 is 2x more accurate than a score of 0.98, and a score of 0.995 is 4x more accurate than a score of 0.98. 
+This table gives the improvement in quality of SynDiffix over CTGAN and mostly.ai measured as `(1 - method1_score)/(1 - method2_score)`, where `method1_score` is the better of the two scores being compared.
 
-| Method | Marginals improvement | Pairs improvement |
+| Method | Marginals Improvement | Pairs Improvement |
 | --- | --- | --- |
-| CTGAN | 14.75 | 45 |
-| mostly.ai | 4.75 | 9 |
+| CTGAN | 12.0 | 79.2 |
+| mostly.ai | 4.8 | 12.6 |
 
 In all of these measures, we see that SynDiffix is far more accurate than mostly.ai, which is in turn far more accurate than CTGAN.
 
-To get a better sense of what these measures mean, the following figure plots the actual synthetic data for one of the 4-column datasets (`2dimAirportcluster.csv`). The black points are the original data, and the blue-green points are the synthetic data (these plots are generated by SDMetrics).
+To get a better sense of what these measures mean, the following figure plots the actual synthetic data for one of the 28k row, 2-column datasets (`2dimAirportcluster.csv`). The black points are the original data, and the blue-green points are the synthetic data (these plots are generated by SDMetrics).
 
-![overviewfig2](https://github.com/diffix/syndiffix/assets/2162345/8c1bb480-5815-499a-8209-884c8766ee80)
+![overviewfig2](https://github.com/diffix/syndiffix/assets/2162345/d4959b05-3fdb-46c0-a973-c47ac2b06800)
 
-From this we see that only a 2% or 3% difference in the quality score represents a large difference in the synthetic data quality. How much this impacts the analytic task at hand depends on the task itself, but the difference could often be important.
+From this we see that a very small difference in the quality score represents a large difference in the synthetic data quality. How much this impacts the analytic task at hand depends on the task itself, but the difference could often be important.
 
+> TODO: These SDMetrics quality scores are overly compressed into the high end, which is perhaps good for marketing but not ideal for understanding data quality.
 
 ### ML Efficacy
 
@@ -153,26 +151,15 @@ The following plots all of the individual efficacy measures (one model on one ta
 
 The following table gives the median ML efficacy score and the improvement of SynDiffix compared to the other methods for the real datasets.
 
-| Method | Median ML efficacy | SynDiffix (focus) improvement | SynDiffix (best) improvement |
-| --- | --- | --- | --- |
-| CTGAN | 0.819 | 1.36 | 1.69 |
-| mostly.ai | 0.925 | 0.56 | 0.70 |
-| SynDiffix (focus) | 0.867 | --- | 0.80 | 
-| SynDiffix (combined best) | 0.893 | 1.24 | --- |    0.107
+| Method | Median ML efficacy | SynDiffix improvement |
+| --- | --- | --- |
+| CTGAN | 0.702 | 2.1 |
+| mostly.ai | 0.928 | -1.98 |
+| SynDiffix (focus) | 0.858 | --- |
 
 Note that the SynDiffix method in the plots above is labeled `syndiffix_focus`. This refers to a "focused" mode of SynDiffix whereby the user can specify which column will be the target of the ML model. This improves the ML efficacy for that model relative to the "general" mode of SynDiffix, which does not favor any particular column.
 
-We include an additional number in the table, *SynDiffix (combined best)*. This is the best value for the given model between general mode and focus mode. One could produce this score by running both modes and selecting the best one.
-
-Mostly.ai performs about 30% better than SynDiffix, which in turns performs about 70% better than CTGAN.
-
-While the median score of mostly.ai is better than SynDiffix, an important question is whether, for any given model, mostly.ai is always better than SynDiffix. The following scatterplot compares the SynDiffix and mostly.ai ML efficacy score for each model. (The red line shows where SynDiffix equals mostly.ai.)
-
-![overviewfig4](https://github.com/diffix/syndiffix/assets/2162345/76a3b8ff-8d00-4250-a3fa-2a6d63952bbd)
-
-What we see is that SynDiffix often scores better than mostly.ai. In 26% of the models (46 out of 178 total), SynDiffix scored better than mostly.ai. If we restrict ourselves to only those models where either mostly.ai or SynDiffix scored at least 0.8, the percentage is about the same (27%, or 44 out of 164 total).
-
-This suggests that there are cases where, for ML modeling use cases, it makes sense to synthesize with SynDiffix rather than mostly.ai. As of this writing we don't have a particularly good understanding of why SynDiffix performs poorly or well for ML modeling. Our first version uses simple ideas, and we believe that there is considerable room for improvement.
+Mostly.ai efficacy score is twice as accurate as SynDiffix', which is in turn twice as accurate as CTGAN.
 
 ### Execution time
 
@@ -253,7 +240,7 @@ That all these conditions would exist even once seems remote, much less exist of
 
 Development on SynDiffix started in late 2022. In 10 months, we've gone from initial concept to a working implementation that far outperforms best-in-class commercial and open source designs in data accuracy, and comes close in ML modeling efficacy.
 
-We've gone through a process of designing mechanisms, testing and finding issues, and re-designing. This process is by no means over. The current design is really just a snapshot in the middle of that process. The design is pretty good, but we believe there is significant room for improvement. For each of the steps of the process (tree building, refining, dependence measuring, sub-table selection, microdata assignment, and stitching), we have ideas on how to improve on all of these steps.
+We've gone through a process of designing mechanisms, testing and finding issues, and re-designing. This process is by no means over. The current design is really just a snapshot in the middle of that process. The design is pretty good, but frankly some ideas are quite naive and we believe there is significant room for improvement. For each of the steps of the process (tree building, refining, dependence measuring, sub-table selection, microdata assignment, and stitching), we have ideas on how to improve the mechanism.
 
 SynDiffix' approach to anonymization makes it well-suited for adding additional features safely. A core design principle for adding new features to Diffix is that, so long as the identity of protected entities is preserved in the new feature, then the basic Diffix anonymization mechanisms (suppression, proportional sticky noise, etc.) will protect the entities.
 
@@ -267,7 +254,6 @@ Among the features that could be safely added to SynDiffix are:
 * Better "look and feel" of data (same numeric precision as in original data, good distribution of text lengths, character frequency, and so on).
 * Auto-discovery of structure in text.
 * Accurate reconstruction of time-series data, including time between events and constraints between events (follow-up visit always comes after initial visit).
-* Accurate statistics accross the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
+* Accurate statistics across the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
 In short, SynDiffix is a better basis for synthetic data, and has the potential to increase use cases for synthetic data as well as make synthetic data easier to create.
-
