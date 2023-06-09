@@ -2,7 +2,7 @@
 
 ## Part 1: Performance, key concepts, and future enhancements
 
-This two-part article introduces [SynDiffix V1](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. SynDiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and the former [Aircloak GmbH](aircloak.com), and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
+This two-part article introduces [SynDiffix V1](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. SynDiffix is based on [Diffix](https://arxiv.org/abs/2201.04351) anonymization which was co-developed by the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and the former [Aircloak GmbH](https://aircloak.com), and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
 Compared to [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) and
 [mostly.ai](https://mostly.ai/), the median performance of this first version of SynDiffix over a variety of datasets:
