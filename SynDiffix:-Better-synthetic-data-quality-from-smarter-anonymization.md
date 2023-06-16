@@ -147,7 +147,7 @@ To test ML efficacy, we start by finding all of the cases where ML models over t
 
 The following plots all of the individual efficacy measures (one model on one target column) as boxplots. The plot on the right further separates the data into models for binary, categorical, and continuous columns.
 
-![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/d67ade36-52a2-4e3c-92d2-2f16bb201101)
+![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/136c2171-68ba-467d-9d08-e27154ead649)
 
 The following table gives the median ML efficacy score and the improvement of SynDiffix compared to the other methods for the real datasets.
 
