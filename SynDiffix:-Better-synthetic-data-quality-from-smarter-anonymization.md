@@ -7,17 +7,17 @@ This two-part article introduces [SynDiffix V1](https://github.com/diffix/syndif
 Compared to [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) and
 [mostly.ai](https://mostly.ai/), the median performance of this first version of SynDiffix over a variety of datasets:
 
-* is many times more accurate for single-column and column pair data accuracy,
-* has somewhat worse ML efficacy (better than CTGAN, worse than mostly.ai),
-* and executes one and two orders of magnitude faster than CTGAN and mostly.ai respectively.
+* is many times more accurate for single-column and column pair data accuracy (for few-column tables),
+* has better ML efficacy than CTGAN, but worse than mostly.ai (for many-column tables),
+* and executes one and two orders of magnitude faster than CTGAN and mostly.ai respectively (for all tables).
 
 The following table shows how the median scores for SynDiffix compare to CTGAN and mostly.ai for the datasets we tested:
 
 | How SynDiffix compares to: | CTGAN | mostly.ai |
 | --- | --- | --- |
-| Single-column data accuracy | 12x better | 5x better |
-| Column-pair data accuracy | 80x better | 12x better |
-| ML Efficacy | 2x better | 2x worse |
+| Single-column data accuracy (2-columns) | 12x better | 5x better |
+| Column-pair data accuracy (2-columns) | 80x better | 12x better |
+| ML Efficacy (many-columns) | 70% better | 60% worse |
 | Execution time | 120x faster | 9x faster |
 
 These improvements are possible because, compared to existing approaches to synthetic data, the anonymization principles behind SynDiffix are both fundamentally more sound and better integrated into the data synthesis architecture.
@@ -62,7 +62,7 @@ CTGAN and SynDiffix were executed on the same hardware. mostly.ai was executed o
 We compare the three techniques over two separate sets of data:
 
 * 24 artificial 2-column datasets, 12 with 7K rows and 12 with 28K rows. They have a variety of continuous and categorical columns with varying marginal distributions and levels of inter-column dependence. Each group of 12 has the same set of distributions: the only difference is the larger number of rows. These are used for marginal and pairs quality measures. ([Download here](https://mpi-sws.org/~francis/sampleDatasets/2columnDatasets.tar.gz))
-* 15 based on real data taken from a variety of sources. These are used for ML efficacy measures:
+* 14 based on real data taken from a variety of sources. These are used for ML efficacy measures:
 
 | Dataset | Rows | Columns | Source |
 | --- | --- | --- | --- |
@@ -79,7 +79,6 @@ We compare the three techniques over two separate sets of data:
 | insurance | 20000 | 27 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | intrusion | 494021 | 41 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | KRK_v1 | 1000 | 9 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
-| news | 39644 | 59 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | taxi-one-day | 440257 | 22 | NYC Taxi City Data |
 
 Each of the above datasets can be downloaded from mpi-sws.org/~francis/sampleDatasets/<dataset_name>.tar.gz.
@@ -153,13 +152,13 @@ The following table gives the median ML efficacy score and the improvement of Sy
 
 | Method | Median ML efficacy | SynDiffix improvement |
 | --- | --- | --- |
-| CTGAN | 0.702 | 2.1 |
-| mostly.ai | 0.928 | -1.98 |
-| SynDiffix (focus) | 0.858 | --- |
+| CTGAN | 0.800 | 1.71 |
+| mostly.ai | 0.928 | -1.62 |
+| SynDiffix (focus) | 0.883 | --- |
 
 Note that the SynDiffix method in the plots above is labeled `syndiffix_focus`. This refers to a "focused" mode of SynDiffix whereby the user can specify which column will be the target of the ML model. This improves the ML efficacy for that model relative to the "general" mode of SynDiffix, which does not favor any particular column.
 
-Mostly.ai efficacy score is twice as accurate as SynDiffix', which is in turn twice as accurate as CTGAN.
+Mostly.ai efficacy score is 60% more accurate than SynDiffix', which is in turn 70% more accurate than CTGAN.
 
 ### Execution time
 
