@@ -22,9 +22,9 @@ The following table shows how the median scores for SynDiffix compare to CTGAN a
 
 These improvements are possible because, compared to existing approaches to synthetic data, the anonymization principles behind SynDiffix are both fundamentally more sound and better integrated into the data synthesis architecture.
 
-Besides these performance improvements, SynDiffix (using Diffix anonymization mechanisms) has stronger anonymity in-so-far-as there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing [thorough analyses](https://arxiv.org/abs/2201.04351) of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai: we believe that all three methods can be regarded as anonymous by GDPR criteria.
+All of the methods tested have very strong anonymity (GDPR strength certainly). We demonstrate this using the [Anonymeter](https://arxiv.org/abs/2211.10459) privacy risk measuring tool ([github](https://github.com/statice/anonymeter)). Nevertheless, there is a rare but certainly possible inference attack that works against CTGAN and mostly.ai but not against SynDiffix. During its six years of development, there has been ongoing [thorough analyses](https://arxiv.org/abs/2201.04351) of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. Other than the attack mentioned here, we are also unaware of any effective attacks against CTGAN and mostly.ai.
 
-These better anonymization principles lead to two important advantages:
+SynDiffix' better anonymization principles lead to two important advantages:
 
 1. For any given synthesis operation, SynDiffix is able to better push the boundaries of accuracy while remaining strongly anonymous. It is able to make fine-grained adjustments to precision and noise in different parts of the data to maximize accuracy.
 2. It safely allows multiple different synthesis operations over the same data. SynDiffix remains anonymous even with multiple synthesis operations over different combinations of columns or different, overlapping ranges of the data, or for that matter repeated instances of the same synthesis operation.
@@ -35,7 +35,7 @@ Indeed, SynDiffix' anonymization is strong enough that opening a SynDiffix query
 
 SynDiffix' smarter anonymization lays the foundation for [substantial improvements over the version 1](#improvements-and-other-features). Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and believe there is a good chance that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
 
-In the following sections of Part 1, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), describe the [key anonymization concepts](#syndiffix-exploits-diffix-anonymization), briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
+In the following sections of Part 1, we look at the [performance of SynDiffix V1](#performance-of-syndiffix-v1), present the [Anonymeter privacy risk scores](#privacy-risk-scores), describe the [key anonymization concepts](#syndiffix-exploits-diffix-anonymization) and briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
 
 Note that the purpose of the measurements presented here are for making a rough comparison of SynDiffix with other state-of-the-art synthetic data. Any of the methods may or may not work well for a given use case.
 
@@ -170,6 +170,19 @@ Across datasets sets of different sizes and shapes, SynDiffix is consistently al
 
 > (It is on our TODO list to add memory usage measures.)
 
+## Privacy Risk Scores
+
+We use the [Anonymeter](https://github.com/statice/anonymeter) tool to measure privacy. Anonymeter works by running attacks against the synthesized data and reporting how effective they are relative to a statistical baseline. We ran singling-out and inference attacks, which are two of the three GDPR criteria for anonymity (the third being linkability, which doesn't apply well to this setting).
+
+The Anonymeter privacy risk score is a measure of the attack's precision over that of a statistical baseline. For example, suppose that the attack is trying to infer sex, and the dataset has 50% males and females. If the attack has 70% precision, then this is an improvement of 0.4 over the baseline of 50%.
+
+When analyzing Diffix privacy, we used a similar precision improvement measure, and argued that any privacy risk below around 0.5 demonstrates acceptable anonymity: at 0.5, the target of the attach has substantial plausible deniability. Privacy risk below 0.25 or so is very good.
+
+The following are boxplots of privacy risks for all three methods. These represent a mix of inference and singling-out attacks, with roughly 200 different attacks for each method. For inference attacks, we assume that the attacker knows everything about the target except the secret column. Anonymeter also computes confidence bounds, and we excluded those with confidence bounds higher than 0.2. (These usually occurred in inference attacks on columns where a large majority of rows have a single value.)
+
+The following boxplots shows the results. All three methods demonstrate very low privacy risk. SynDiffix has no attacks with a privacy risk above 0.5, and only three (of 195 attacks) with a privacy risk above 0.2. CTGAN has only one above 0.5, and mostly.ai has no attacks above 0.2.
+
+![overview11](https://github.com/diffix/syndiffix/assets/2162345/dd6fc218-2c9e-4040-be17-51990d89fb31)
 
 ## SynDiffix exploits Diffix anonymization
 
