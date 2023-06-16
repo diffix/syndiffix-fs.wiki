@@ -180,9 +180,9 @@ When analyzing Diffix privacy, we used a similar precision improvement measure, 
 
 The following are boxplots of privacy risks for all three methods. These represent a mix of inference and singling-out attacks, with roughly 200 different attacks for each method. For inference attacks, we assume that the attacker knows everything about the target except the secret column. Anonymeter also computes confidence bounds, and we excluded those with confidence bounds higher than 0.2. (These usually occurred in inference attacks on columns where a large majority of rows have a single value.)
 
-The following boxplots shows the results. All three methods demonstrate very low privacy risk. SynDiffix has no attacks with a privacy risk above 0.5, and only three (of 195 attacks) with a privacy risk above 0.2. CTGAN has only one above 0.5, and mostly.ai has no attacks above 0.2.
+![overview11](https://github.com/diffix/syndiffix/assets/2162345/d0885e00-b2b5-42ba-be3e-6834d0c323a4)
 
-![overview11](https://github.com/diffix/syndiffix/assets/2162345/dd6fc218-2c9e-4040-be17-51990d89fb31)
+All three methods demonstrate very low privacy risk. SynDiffix has no attacks with a privacy risk above 0.5, and only three (of 195 attacks) with a privacy risk above 0.2. CTGAN has only one above 0.5, and mostly.ai has no attacks above 0.2.
 
 ## SynDiffix exploits Diffix anonymization
 
