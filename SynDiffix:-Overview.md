@@ -1,4 +1,4 @@
- SynDiffix: Better synthetic data quality from smarter anonymization
+# SynDiffix: Better synthetic data quality from smarter anonymization
 
 This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new approach to generating statistically-accurate and strongly anonymous synthetic data from structured data. Compared to existing open-source and proprietary commercial approaches, SynDiffix is
 
