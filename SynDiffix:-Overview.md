@@ -22,24 +22,29 @@ A common approach to anonymization for the other data products is Generative Adv
 
 This much improvement may seem surprising given all of the enthusiasm surrounding GAN synthesis in the last few years. The improvement is possible because SynDiffix takes a fundamentally different approach to anonymization. The two key differences are:
 
-1. SynDiffix uses a *stopping point* that allows it to more accurately model the underlying data while maintaining strong anonymity.
-2. SynDiffix uses a *sticky noise* mechanism that safely accommodates multiple views of the data, allowing syntheses that are *tailored* to the downstream use case.
+1. The basic building block of SynDiffix is strongly anonymizing for all data types, utilizing aggregation, generalization, suppression, and noise.
+2. SynDiffix uses a *stopping point* that allows it to more accurately model the underlying data while maintaining strong anonymity.
+3. SynDiffix uses a *sticky noise* mechanism that safely accommodates multiple views of the data, allowing syntheses that are *tailored* to the downstream use case.
+
+## SynDiffix' basic building block is anonymizing
+
+The [basic building block of SynDiffix is anonymizing](syndiffix-method-details). It generalizes data values, aggregates data into bins, suppresses bins with too few individuals, and adds noise to bins, and then samples from the bins.
+
+The basic building blocks of GAN synthesis are sampling from individual columns, and randomly combining column values (using an iterative process to model the statistical properties of the data). When sampling from continuous data, the values themselves are modified because curves are fitted to the data, and sampling if from the curves. When sampling from text or categorical columns, however, the individual values themselves are retained. If these values contain PII (personally identifying information like names or credit card numbers), then anonymity if broken.
+
+Either GAN synthesis products must themselves implement additional pre/postprocessing mechanisms to protect against these retained values, or users of GAN synthesis must understand this failure mode and preprocess or postprocess data to prevent it. Existing GAN synthesis products that implement additional mechanisms do a good job, but nevertheless fail in rare corner cases.
 
 ## Better stopping point
 
-All anonymization methods try to be as accurate as possible without revealing private information. A key aspect of any anonymization method is how it determines when to stop improving accuracy; the *stopping criteria*.
+All anonymization methods try to be as accurate as possible without revealing private information. A key aspect of any anonymization method is how it determines when to *stop improving accuracy*.
 
 Machine learning models that replicate the training data too closely perform poorly because they don't generalize well to test data. GANs therefore have mechanisms for when to stop improving accuracy, relative to the training data, in order to avoid overfitting. Avoiding overfitting happens to also be good for privacy, because the original data is not exactly replicated and therefore re-identification is less likely. 
 
 GAN synthesis exploits this by using one mechanism, overfitting avoidance, to achieve both good data generalization and data anonymity. In other words, the privacy of GAN synthesis is a side effect of the normal overfitting avoidance of GANs.
 
-There are two problems with coupling privacy and overfitting avoidance to one mechanism.
+If the downstream application is descriptive analytics, for instance histograms or basic statistics like average and standard deviation, then the stopping point for avoiding overfitting is more conservative than necessary and data accuracy suffers.
 
-First, if the downstream application is descriptive analytics, for instance histograms or basic statistics like average and standard deviation, then the stopping point for avoiding overfitting is more conservative than necessary and data accuracy suffers.
-
-Second, for data with certain characteristics, overfitting avoidance mechanisms fail to adequately protect anonymity. To deal with this, GAN synthesis products add a variety of pre-processing and post-processing mechanisms. While we believe that these mechanisms, combined with overfitting avoidance, adequately protect privacy in practice, there are in fact rare corner cases where they fail.
-
-This is illustrated in the following figure. Preprocessing or postprocessing is needed to overcome weaknesses in the GAN synthesis. If the downstream application is ML modeling, then overfitting avoidance is applied again. If the downstream application is not ML modeling, for instance descriptive analytics, then the overfitting avoidance of GAN synthesis is too conservative and unnecessarily degrades accuracy.
+This is illustrated in the following figure. Preprocessing or postprocessing is needed to overcome the above-mentioned weaknesses in the GAN synthesis. If the downstream application is ML modeling, then overfitting avoidance is applied again. If the downstream application is not ML modeling, for instance descriptive analytics, then the overfitting avoidance of GAN synthesis is too conservative and unnecessarily degrades accuracy.
 
 ![overview14](https://github.com/diffix/syndiffix/assets/2162345/d686123c-0e8d-45fd-afce-b818770768a7)
 
