@@ -1,14 +1,4 @@
-
-# SynDiffix: Better synthetic data quality from smarter anonymization
-
-# Part 2: Details of SynDiffix and Diffix anonymization
-
-This is Part 2 of the article presenting [SynDiffix V1](https://github.com/diffix/syndiffix), a new approach to creating statistically-accurate and strongly anonymous synthetic data from structured data. (Part 1 is
-[here](synDiffix%3A-better-synthetic-data-quality-from-smarter-anonymization).)
-
-This part describes in greater detail how SynDiffix exploits Diffix to produce high-quality, strongly-anonymous synthetic data.
-
-## Diffix Anonymization
+# SynDiffix: Synthesis details
 
 SynDiffix is built on the anonymization mechanisms of Diffix. To understand SynDiffix anonymization, it is useful to first understand Diffix anonymization. The Elm version of Diffix is [documented here](https://arxiv.org/abs/2201.04351), including a thorough analysis of its anonymity. A variety of open source [tools running Diffix Elm](https://www.open-diffix.org/en/play/) are released by the [Open Diffix](https://www.open-diffix.org/) project.
 
@@ -24,7 +14,7 @@ SynDiffix relieves the user of this task by automating the exploration of aggreg
 
 Here we briefly overview the set of anonymization mechanisms used by Diffix. We use the term *protected entity* to refer to the thing whose anonymity is being protected by Diffix. This is normally an individual person, but could be a mobile phone, a car, a household, or even a company.
 
-A key characteristic of Diffix is that it recognizes which rows are associated with which protected entities (mostly.ai does this too). This association is a configuration parameter. With the exception of datasets with one row per protected entity (e.g. census or other survey data) Diffix requires that the column that identifies the protected entity be configured. Indeed, Diffix can protect multiple different protected entities (mostly.ai cannot), for instance sender and receiver of a financial transaction, doctor and patient, or user and device.
+A key characteristic of Diffix is that it recognizes which rows are associated with which protected entities (mostly.ai does this too). This association is a configuration parameter. With the exception of datasets with one row per protected entity (e.g. census or other survey data) Diffix requires that the column that identifies the protected entity be configured. Indeed, Diffix can protect multiple different protected entities, for instance sender and receiver of a financial transaction, doctor and patient, or user and device.
 
 **Aggregation:** Diffix only releases data as aggregates, for instance counts, sums, or averages. (SynDiffix uses only row count aggergates from Diffix, so in what follows we refer to aggregate values as simply counts.)
 
@@ -38,11 +28,11 @@ A key characteristic of Diffix is that it recognizes which rows are associated w
 
 **Sticky layered noise:** Indeed there are two sticky noise values added to a count. One is defined by the columns and the value range (e.g. salaries between $10K and $20K). The other is defined by the distinct set of protected entities that contribute to the aggregate.
 
+**Snapping:** All aggregate ranges are forced into predetermined sizes and offsets along exponentially growing values (... 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, ...). This prevents attacks that infer individual data values by incrementally sliding range values.
+
 **Outlier flattening:** The row count contributed by a small number of extreme contributors is reduced before proportional noise is computed. This is done per aggregate, not just once globally. Flattening avoids situations where the amount of noise itself would otherwise reveal the presence of extreme contributors. The amount of reduction is enough to make the contribution similar to less extreme heavy contributors. This is similar to top and bottom coding.
 
 **Noisy thresholds:** All thresholds (for instance the suppression threshold) are themselves noisy (and sticky) rather than hard-coded.
-
-**Snapping:** All aggregate ranges are forced into predetermined sizes and offsets along exponentially growing values (... 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, ...). This prevents attacks that infer individual data values by incrementally sliding range values.
 
 [This article](https://www.open-diffix.org/en/blog/diffix-elm-automates-what-statistics-offices-have-been-doing-for-decades/) contains a simple and intuitive description of the most important of these mechanisms.
 
@@ -60,7 +50,9 @@ In other words, Diffix can drill quite deeply into the data while still providin
 
 Diffix itself is quite mature, having gone through multiple iterations over six years, been used in demanding commercial settings, been evaluated by Data Protection Officers (DPO) and one Data Protection Authority (DPA) as being GDPR compliant, and having gone through rigorous internal privacy analyses as well as two bounty programs.
 
-The goal of SynDiffix is to exploit the anonymization properties of Diffix as much as possible while being much easier to use than Diffix.
+The goals of SynDiffix are to exploit the anonymization properties of Diffix as much as possible while
+1. being much easier to use than Diffix for descriptive analytics, and
+2. being useful for ML use cases.
 
 A core design concept of SynDiffix is that, once the data is anonymized with Diffix mechanisms, then any operation over the anonymized data is safe.
 
@@ -69,9 +61,11 @@ At the core of SynDiffix are two main operations:
 1. Automate the process of **finding good aggregates** so that the user doesn't have to do it. The discovered aggregates strike a good balance between precision and distortion, and are more precise where data is dense. This is done both for individual columns and combinations of columns. Diffix anonymization mechanisms are applied to these aggregates (suppression is enforced, sticky noise is added, and so on).
 2. **Generate microdata** from the aggregates by assigning values within the range defined by the aggregates.
 
-The first operation doesn't scale well with the number of columns, and so the find-aggregates-generate-microdata functions are embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension tables. It finds aggregates and generates microdata for each of the lower-dimension tables, and then stitches the microdata tables together to create the complete synthetic data table.
+The first operation doesn't scale well with the number of columns. When using SynDiffix for descriptive analytics, this is not an issue because normally descriptive analytics is limited to a relatively small number of columns. For ML use cases or use cases where for whatever reason the user wants to create synthetic data with a lot of tables, scaling is an issue.
 
-![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/52408387-555a-4f5a-ba37-508afc119ff3)
+ To deal with this, the find-aggregates-generate-microdata functions are embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension tables. It finds aggregates and generates microdata for each of the lower-dimension tables, and then stitches the microdata tables together to create the complete synthetic data table.
+
+![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/bd955223-7b1d-4151-9ad1-06039a6c608c)
 
 ### Finding good aggregates
 
@@ -81,11 +75,13 @@ The range of the root node in the tree is set to the smallest snapped power-of-t
 
 The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced. They are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules.
 
+Because the offset and range of the root node is snapped to a power of two, and all subsequent nodes in the tree are halves of the parent node, any given data point appears in only a relatively small number of distinct offset/range bins. The noise associated with each such bin is sticky (always the same), and each such bin is always populated with at least a few other protected entities. As a result, no matter how many syntheses a given data point participates in, its real exposure is limited to a small number of bins.
+
 To discover good aggregates for a pair of columns (two dimensions), a 4-branch tree is built. At each branch, the range of each column is cut in half. The same truncation rules are applied to the 2-dimension tree. As a result, the tree is not as deep as the corresponding 1-dimensional trees, and is therefore less precise.
 
 In order to assign values proportional to the 2-dimensional aggregates, but with better precision than the 2-dimensional aggregate allows by itself, we use information from both the 2-dimensional tree and the corresponding 1-dimensional trees. This is illustrated in the example below.
 
-![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/8f19e0c1-42fb-49b6-aab5-55ceba0ccbf8)
+![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/5972c4c7-8eea-48e3-9b48-932fa62856a3)
 
 This figure shows portions of a 2-dimensional tree for columns C1 and C2, and the corresponding 1-dimensional trees for C1 and C2. We know from the 2-dimensional node on the left that we want to assign 42 rows (noisy count) to C1 range 0-4, and C2 range 24-32. In the absence of information from the 1-dimensional trees, one could simply assign values uniformly across the two ranges. However, from the C1 tree, we can see that values are assigned to range 0-2 with higher probability (76%) than to range 2-4 (24%). Likewise we learn from the C2 tree that assignments to C2 range 24-28 are more likely than to 28-32. We can therefore use the more precise 1-dimensional information to *refine* the 2-dimensional node into four 2-dimensional nodes with better precision.
 
@@ -99,17 +95,17 @@ This added error leads to poorer accuracy with each additional dimension. Furthe
 
 Because of the reduced accuracy and increased computational cost of high-dimension trees, we need to partition a high-dimension table into multiple smaller-dimension sub-tables, assign microdata, and then stitch the resulting sub-tables back together.
 
-The problem with this partitioning is that, when two columns are in separate sub-tables, then we lose information about how they relate to each other. If the two columns are in any event completely independent, then there is no information to lose. The higher the dependency, however, the more information lost.
+One limitation with this partitioning is that, when two columns are in separate sub-tables, then we lose information about how they relate to each other. If the two columns are in any event completely independent, then there is no information to lose. The higher the dependency, however, the more information lost.
 
-We therefore want to place dependent column pairs in the same sub-table as much as possible. To do this, we must have a way of measuring pair-wise dependence, and this way must itself be anonymous so that the selection of sub-tables itself does not inadvertently reveal private information.
+We are still experimenting with how to best determine sub-tables. Our current approach differs on whether we are building one-size-fits-all synthetic data, or synthetic data for an ML use case that targets a specific column.
 
-To measure pair-wise dependence, we build every 1-dimension and 2-dimension tree. We then run a chi-square independence test on the nodes in the trees. Since each tree is anonymous, the result of the chi-square test is likewise anonymous.
-
-In assigning sub-tables, we take several, sometimes conflicting, criteria into account.
+For the former case, we measure pair-wise dependence by first building every 1-dimension and 2-dimension tree. We then run a chi-square independence test on the nodes in the trees. In assigning sub-tables, we take several, sometimes conflicting, criteria into account.
 
 * Sub-tables should not have have too many columns
 * High-dependence columns pairs should be in the same sub-table
 * Unless there is almost no dependence between columns in two different sub-tables, there should be some column overlap (two sub-tables should have one or more shared columns). This preserves some of the correlation between sub-tables.
+
+For the latter case, we are using Recursive feature elimination with cross-validation to select the K most important features for the target column. We then group the features (columns) into sub-tables of appropriate size, with each sub-table containing the target column. The target column is used to stitch the sub-tables. Any feature that is not important is either removed or randomly stitched into the table.
 
 ### Assigning microdata
 
