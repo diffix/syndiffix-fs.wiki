@@ -65,7 +65,7 @@ The first operation doesn't scale well with the number of columns. When using Sy
 
  To deal with this, the find-aggregates-generate-microdata functions are embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension tables. It finds aggregates and generates microdata for each of the lower-dimension tables, and then stitches the microdata tables together to create the complete synthetic data table.
 
-![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/bd955223-7b1d-4151-9ad1-06039a6c608c)
+![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/52408387-555a-4f5a-ba37-508afc119ff3)
 
 ### Finding good aggregates
 
@@ -73,7 +73,9 @@ For individual columns (one dimension), good aggregates are discovered by buildi
 
 The range of the root node in the tree is set to the smallest snapped power-of-two range that encompasses the range of data for the column after outliers have been flattened. This prevents inference of upper and lower values in the data by reverse engineering the nodes of the tree.
 
-The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced. They are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules.
+The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced. They are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules. This is illustrated in the following figure.
+
+![overviewfig9](https://github.com/diffix/syndiffix/assets/2162345/58bb1311-d1a7-4e4d-9449-e10fc29942d1)
 
 Because the offset and range of the root node is snapped to a power of two, and all subsequent nodes in the tree are halves of the parent node, any given data point appears in only a relatively small number of distinct offset/range bins. The noise associated with each such bin is sticky (always the same), and each such bin is always populated with at least a few other protected entities. As a result, no matter how many syntheses a given data point participates in, its real exposure is limited to a small number of bins.
 
@@ -81,7 +83,7 @@ To discover good aggregates for a pair of columns (two dimensions), a 4-branch t
 
 In order to assign values proportional to the 2-dimensional aggregates, but with better precision than the 2-dimensional aggregate allows by itself, we use information from both the 2-dimensional tree and the corresponding 1-dimensional trees. This is illustrated in the example below.
 
-![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/5972c4c7-8eea-48e3-9b48-932fa62856a3)
+![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/8f19e0c1-42fb-49b6-aab5-55ceba0ccbf8)
 
 This figure shows portions of a 2-dimensional tree for columns C1 and C2, and the corresponding 1-dimensional trees for C1 and C2. We know from the 2-dimensional node on the left that we want to assign 42 rows (noisy count) to C1 range 0-4, and C2 range 24-32. In the absence of information from the 1-dimensional trees, one could simply assign values uniformly across the two ranges. However, from the C1 tree, we can see that values are assigned to range 0-2 with higher probability (76%) than to range 2-4 (24%). Likewise we learn from the C2 tree that assignments to C2 range 24-28 are more likely than to 28-32. We can therefore use the more precise 1-dimensional information to *refine* the 2-dimensional node into four 2-dimensional nodes with better precision.
 
