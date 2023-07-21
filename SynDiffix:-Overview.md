@@ -7,6 +7,8 @@ This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new 
 * runs many times faster, and
 * has stronger anonymization.
 
+In addition to existing use cases for synthetic data, these improvements open the door to descriptive analytics use cases, where existing synthetic data products perform poorly. These improvements can also lead to better ease-of-use for test data, better time-series data, among other possibilities.
+
 The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
 Data accuracy and ML efficacy are the two most common metrics for evaluating synthetic data. The following table shows how the median scores for SynDiffix compare to several prominent open source and proprietary synthetic data products over a variety of datasets.
@@ -104,26 +106,3 @@ Among the features that could be safely added to SynDiffix are:
 * Accurate statistics across the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
 In summary, SynDiffix is already competitive with competitive with existing products where the downstream use case is ML modeling. SynDiffix is already far superior where the downstream use case is descriptive analytics, and likely opens new business cases for descriptive analytics.
-
-Beyond this, SynDiffix can serve as the basis for a wide range of anonymous data use cases.
-
-
-### Old
-
- compared to existing approaches to synthetic data, the anonymization principles behind SynDiffix are both fundamentally more sound and better integrated into the data synthesis architecture.
-
-SynDiffix' better anonymization principles lead to two important advantages:
-
-1. For any given synthesis operation, SynDiffix is able to better push the boundaries of accuracy while remaining strongly anonymous. It is able to make fine-grained adjustments to precision and noise in different parts of the data to maximize accuracy.
-2. It safely allows multiple different synthesis operations over the same data. SynDiffix remains anonymous even with multiple synthesis operations over different combinations of columns or different, overlapping ranges of the data, or for that matter repeated instances of the same synthesis operation.
-
-We cannot overemphasize this second point. The ability to safely get multiple different views of the data, for instance focusing on individual columns or pairs of columns on one hand, or taking a view of many columns together on the other, is key to good data analysis. SynDiffix' dramatic improvement in data quality combined with the ability to get multiple views enables an entire class of new use cases for synthetic data; those that require basic statistical functions like count, sum, average, median, standard deviation, correlation, and so on. SynDiffix' improvement in execution time opens the door to interactive data exploration applications.
-
-
-SynDiffix' smarter anonymization lays the foundation for [substantial improvements over the version 1](#improvements-and-other-features). Our current approach to producing synthetic data for ML applications is frankly simplistic. We have a long list of improvements in mind, and believe there is a good chance that we can go well beyond the ML efficacy of Generative Adversarial Network (GAN) learning approaches as well as continue to improve data quality and execution time.
-
-In the following sections of Part 1, we look at the [performance of SynDiffix](#performance-of-syndiffix-v1), present the [Anonymeter privacy risk scores](#privacy-risk-scores), describe the [key anonymization concepts](#syndiffix-exploits-diffix-anonymization) and briefly discuss the [inference attack on CTGAN and mostly.ai](#syndiffix-anonymity-versus-gan-anonymity) and why it doesn't work against SynDiffix, and end with a discussion of [what kinds of improvements we can expect](#improvements-and-other-features).
-
-Note that the purpose of the measurements presented here are for making a rough comparison of SynDiffix with other state-of-the-art synthetic data. Any of the methods may or may not work well for a given use case.
-
-[Part 2](syndiffix-part-2) explores SynDiffix and Diffix anonymization mechanisms in more detail.
