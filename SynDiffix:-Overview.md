@@ -30,7 +30,7 @@ This much improvement may seem surprising given all of the enthusiasm surroundin
 
 ## SynDiffix' basic building block is anonymizing
 
-The [basic building block of SynDiffix is anonymizing](syndiffix-method-details). It generalizes data values, aggregates data into bins, suppresses bins with too few individuals, and adds noise to bins, and then samples from the bins.
+The [basic building block of SynDiffix is anonymizing](syndiffix-details). It generalizes data values, aggregates data into bins, suppresses bins with too few individuals, and adds noise to bins, and then samples from the bins.
 
 The basic building blocks of GAN synthesis are sampling from individual columns, and randomly combining column values (using an iterative process to model the statistical properties of the data). When sampling from continuous data, the values themselves are modified because curves are fitted to the data, and sampling if from the curves. When sampling from text or categorical columns, however, the individual values themselves are retained. If these values contain PII (personally identifying information like names or credit card numbers), then anonymity if broken.
 
@@ -81,9 +81,8 @@ SynDiffix doesn't have this problem. A key innovation of SynDiffix is *sticky no
 
 * The Github repository for SynDiffix is [here](https://github.com/diffix/syndiffix).
 * [This article](syndiffix-performance) gives the details of the performance measures for the five methods; SynDiffx, CTGAN, gretel.ai, mostly.ai, and tonic.ai.
-* [This article](synDiffix-example-new-york-taxi-data) presents a heatmap comparing the accuracy of SynDiffix, CTGAN, and mostly.ai for New York City taxi data.
 * [This article](syndiffix-privacy) presents measures of anonymity for the 5 methods, and describes corner cases where some of the methods fail to protect privacy.
-* [This article](syndiffix-method-details) describes how SynDiffix operates in more detail.
+* [This article](syndiffix-details) describes how SynDiffix operates in more detail.
 
 ## Project status
 
