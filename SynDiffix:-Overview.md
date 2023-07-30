@@ -5,7 +5,7 @@ This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new 
 * many times more accurate,
 * has equal or better ML efficacy,
 * runs many times faster, and
-* has stronger anonymization.
+* has equal or stronger anonymization.
 
 In addition to existing use cases for synthetic data, these improvements open the door to descriptive analytics use cases, where existing synthetic data products perform poorly. These improvements can also lead to better ease-of-use for test data, better time-series data, among other possibilities.
 
