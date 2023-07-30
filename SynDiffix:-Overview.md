@@ -13,13 +13,18 @@ The underlying anonymization mechanisms for SynDiffix are based on [Diffix](http
 
 Data accuracy and ML efficacy are the two most common metrics for evaluating synthetic data. The following table shows how the median scores for SynDiffix compare to several prominent open source and proprietary synthetic data products over a variety of datasets.
 
-
 | | [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) | [mostly.ai](https://mostly.ai/) | [gretel.ai](https://gretel.ai/) | [tonic.ai](https://www.tonic.ai/) |
 | --- | --- | --- | --- | --- |
-| Single-column data accuracy | 14x better | 5x better | 19x better | 7x better |
-| Column-pair data accuracy | 250x better | 19x better | 25x better | 15x better |
-| ML Efficacy | 2x better | 4% worse | 5% better | 29% better |
+| Single-column data accuracy* | 14x better | 5x better | 19x better | 7x better |
+| Column-pair data accuracy* | 250x better | 19x better | 25x better | 15x better |
+| ML Efficacy** | 2x better | 4% worse | 5% better | 29% better |
 | Execution time | 300x faster | 16x faster | 111x faster | N/A |
+| Privacy properties | more robust | equivalent | more robust | more robust |
+
+> \* For descriptive analytics use cases (in this case, synthetic data with two columns)
+
+> ** For ML use cases (in this case, full synthesis of real datasets)
+
 
 A common approach to anonymization for the other data products is Generative Adversarial Networks (GAN). Although there are differences in how and to what extent each of these products use GAN, we will refer to them collectively as GAN synthesis.
 
