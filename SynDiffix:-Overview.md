@@ -18,7 +18,7 @@ Data accuracy and ML efficacy are the two most common metrics for evaluating syn
 | Single-column data accuracy* | 14x better | 5x better | 19x better | 7x better |
 | Column-pair data accuracy* | 250x better | 19x better | 25x better | 15x better |
 | ML Efficacy** | 2x better | 4% worse | 5% better | 29% better |
-| Execution time | 300x faster | 16x faster | 111x faster | N/A |
+| Execution time | 300x faster | 16x faster | 111x faster | (not reported) |
 | Privacy properties | more robust | equivalent | more robust | more robust |
 
 > \* For descriptive analytics use cases (in this case, synthetic data with two columns)
