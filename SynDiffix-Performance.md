@@ -1,5 +1,7 @@
 ## Performance of SynDiffix
 
+[does not correlate the non-K features columns with the K features columns when it synthesizes](syndiffix-details).
+
 This section compares the performance of SynDiffix with one open source implementation of GAN synthesis, CTGAN, and three proprietary commercial products, [gretel.ai](https://gretel.ai), [mostly.ai](https://mostly.ai), and [tonic.ai](https://tonic.ai).
 
 ### Synthesis methods
