@@ -69,11 +69,11 @@ The first operation doesn't scale well with the number of columns. When using Sy
 
 ### Finding good aggregates
 
-For individual columns (one dimension), good aggregates are discovered by building a binary tree. At each branch, the range of data is cut in half. Note that text values are converted to integers, and datetime values are converted to seconds since some past date.
+For individual columns (one dimension), good aggregates are discovered by building a binary tree. At each branch, the range of data is cut in half. Note that text values are converted to integers, and datetime values are converted to seconds since some past date. (These are converted back when microdata is assigned.)
 
 The range of the root node in the tree is set to the smallest snapped power-of-two range that encompasses the range of data for the column after outliers have been flattened. This prevents inference of upper and lower values in the data by reverse engineering the nodes of the tree.
 
-The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced. They are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules. This is illustrated in the following figure.
+The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced: they are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules. This is illustrated in the following figure.
 
 ![overviewfig9](https://github.com/diffix/syndiffix/assets/2162345/58bb1311-d1a7-4e4d-9449-e10fc29942d1)
 
