@@ -157,6 +157,8 @@ The following table gives the median elapsed time improvement of SynDiffix over 
 
 Across datasets sets of different sizes and shapes, SynDiffix is consistently an order of magnitude faster than mostly.ai, and two orders of magnitude faster than CTGAN.
 
+Finally, note that SynDiffix is highly parallelizable. Substantial improvements over these results are possible.
+
 ## Missing measures
 
 There are additional measures that would be useful.
