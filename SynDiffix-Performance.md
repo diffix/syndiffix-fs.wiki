@@ -6,17 +6,17 @@ This section compares the performance of SynDiffix with one open source implemen
 
 We use the open source [SDV (Synthetic Data Vault)](https://docs.sdv.dev/sdv/) [implementation of CTGAN](https://docs.sdv.dev/sdv/single-table-data/modeling/synthesizers/ctgansynthesizer) from [Datacebo](https://datacebo.com). Note that we also tested other synthesizers from SDV, including Gaussian Copula, Copula GAN, and TVAE. We found CTGAN to be consistently the best of these (with TVAE a close second), and so show only results for CTGAN.
 
-The three proprietary methods were chosen primarily because they are prominent venders in the commercial market. Between them they have around $100 in funding. Each service was run with the default settings. For tonic.ai, we used their Data Science Mode (which allows CSV input/output), but were unable to run some of the real networks on tonic.ai because of failures. In addition, tonic.ai Data Science Mode did not provide elapsed time information.
+The three proprietary methods were chosen primarily because they are prominent venders in the commercial market. Between them they have around $100M in funding. Each service was run with the default settings. For tonic.ai, we used their Data Science Mode (which allows CSV input/output), but were unable to run some of the real networks on tonic.ai because of failures. In addition, tonic.ai Data Science Mode did not provide elapsed time information.
 
 CTGAN and SynDiffix were executed on the same hardware. The commercial systems were run on their servers.
 
-> Note that we also did initial comparisons against the [synthpop](https://synthpop.org.uk/index.html) R package for synthetic data using the non-parametric CART method. While the utility of synthpop is extremely good, it has not really been designed for strong anonymity by [GDPR criteria](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf). We found cases of high-confidence singling-out and inference. Since we are interested only in methods with strong anonymization, we chose not to include synthpop in our analysis.
+> Note that we also did initial comparisons against the [synthpop](https://synthpop.org.uk/index.html) R package for synthetic data using the non-parametric CART method. While the utility of synthpop is very good, it has not really been designed for strong anonymity by [GDPR criteria](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf). We found cases of high-confidence singling-out and inference. Since we are interested only in methods with strong anonymization, we chose not to include synthpop in our analysis.
 
 ### Datasets
 
 We compare the three techniques over two separate sets of data:
 
-* 24 artificial 2-column datasets, 12 with 7K rows and 12 with 28K rows. They have a variety of continuous and categorical columns with varying marginal distributions and levels of inter-column dependence. Each group of 12 has the same set of distributions: the only difference is the larger number of rows. These are used for marginal and pairs quality measures. ([Download here](https://mpi-sws.org/~francis/sampleDatasets/2columnDatasets.tar.gz))
+* 24 artificial 2-column datasets, 12 with 7K rows and 12 with 28K rows. They have a variety of continuous and categorical columns with varying marginal distributions and levels of inter-column dependence. Each group of 12 has the same set of distributions: the only difference is the larger number of rows. These are used for marginal and pairs quality measures. ([download here](https://mpi-sws.org/~francis/sampleDatasets/2columnDatasets.tar.gz))
 * 13 based on real data taken from a variety of sources. These are used for ML efficacy measures:
 
 | Dataset | Rows | Columns | Source |
@@ -35,9 +35,9 @@ We compare the three techniques over two separate sets of data:
 | intrusion | 494021 | 41 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 | KRK_v1 | 1000 | 9 |  [SDV](https://docs.sdv.dev/sdv/single-table-data/data-preparation/loading-data) |
 
-The selection of these 13 datasets, versus possible others, was based more on convenience than anything else. Some datasets from SDV were not used because they are one-hot encoded. SynDiffix performs better with tables that are not one-hot encoded, and so including these would not give a fair representation of SynDiffix' performance. Other than this, there was no attempt to select datasets that favor SynDiffix.
+While most of the datasets are available from SDV, some of the SDV datasets were not used because they are one-hot encoded. SynDiffix performs better with tables that are not one-hot encoded, and so including these would not give a fair representation of SynDiffix' performance. Other than this, there was no attempt to select datasets that favor SynDiffix. Note that we had also selected two other datasets, the New York City taxi dataset and a dataset of traffic violations from the city of Moers in Germany, but none of the ML scores on these original datasets were of high enough quality to include in our measures.
 
-Each of the above datasets can be downloaded from mpi-sws.org/~francis/sampleDatasets/<dataset_name>.tar.gz.
+Each of the above datasets can be downloaded here mpi-sws.org/~francis/sampleDatasets/<dataset_name>.tar.gz.
 
 ### Measures
 
@@ -81,16 +81,14 @@ This table gives the median marginals and pairs overall quality scores.
 | SynDiffix | 0.997 | 0.9995 |
 | tonic.ai | 0.979 | 0.993 |
 
-zzzz
-
 We can compute the improvement in accuracy of one method over another as how much closer it is to a perfect score. So for instance 0.99 is 2x more accurate than 0.98, and 0.995 is 4x more accurate than 0.98. This measure is computed as `(1 - lower_score) / (1 - higher_score)`. The following table gives the quality improvement of SynDiffix over the other methods.
 
 | Method | Marginals Improvement | Pairs Improvement |
 | --- | --- | --- |
-| CTGAN | 13.7x | 249.3x |
-| gretel.ai | 19.2x | 25.3x |
-| mostly.ai | 5.2x | 19.3x |
-| tonic.ai | 7.2x | 15.2x |
+| CTGAN | 14x | 249x |
+| gretel.ai | 19x | 25x |
+| mostly.ai | 5x | 19x |
+| tonic.ai | 7x | 15x |
 
 In all of these measures, we see that SynDiffix is far more accurate than the other methods.
 
@@ -104,15 +102,15 @@ From this we see that a very small difference in the quality score represents a 
 
 ### ML Efficacy
 
-A measure of the ML efficacy of a given synthetic dataset depends on several factors, including the target application and details of the ML modeling. Taking all of these factors into account is not possible for this study. Rather, the best we can do is try for a fair comparison between the different methods.
+The value of a given synthetic dataset for ML modeling depends on a variety of factors. For instance, the amount of predictive precision need for the target application, the type of ML model used, and so on. Taking all of these factors into account is not feasible for this initial study. Rather, we simply try for a fair comparison between the different methods.
 
-To test ML efficacy, we use a set of table / target column / ML model combinations (e.g. the BinaryAdaBoostClassifier targeting the `land` column of the `intrusion.csv` table). We derive this set by running every ML model over every column of every table, and then discarding those where the ML efficacy measure is less than 0.7. In this way, we only measure ML efficacy on those cases where there is a chance of good ML performance. This avoids negatively biasing the synthetic data efficacy measure with models that don't work well in any event.
+To test ML efficacy, we use a set of `table / target column / ML model` combinations (e.g. the BinaryAdaBoostClassifier targeting the `land` column of the `intrusion.csv` table). We derive this set by running every appropriate ML model over every column of every table, and then discarding those where the ML efficacy measure is less than 0.7. In this way, we only measure ML efficacy on those cases where there is a chance of good ML performance. This avoids negatively biasing the synthetic data efficacy measure with models that don't work well in any event.
 
-For all of the measures, we ran recursive feature elimination with cross-validation to select the K most important features for the target column, and removed the remaining columns. This improved the median ML efficacy scores for all methods.
+For all of the measures, prior to running the SDMetrics measure itself, we ran recursive feature elimination with cross-validation to select the K most important features for the target column, and removed the remaining columns. This improved the median ML efficacy scores for all methods.
 
-For SynDiffix, the median improved from 0.903 to 0.920, while for mostly.ai the median improved from 0.920 to 0.924. In other words, the benefit to SynDiffix by selecting the K features is stronger than the benefit to mostly.ai, which is the only method that has better ML efficacy scores than SynDiffix. We don't know exactly how mostly.ai works, but SynDiffix makes no attempt to correlate the non-K features columns with the K features columns when it synthesizes. It makes sense that the benefit to SynDiffix of excluding the non-K features is stronger.
+For SynDiffix, this feature selection improved the median from 0.903 to 0.920, while for mostly.ai the median improved from 0.920 to 0.924. In other words, the benefit to SynDiffix by selecting the K features is stronger than the benefit to mostly.ai, which is the only method that has better median ML efficacy scores than SynDiffix. We don't know exactly how mostly.ai works, but SynDiffix [does not correlate the non-K features columns with the K features columns when it synthesizes](syndiffix-details#partitioning-into-multiple-sub-tables). It makes sense that the benefit to SynDiffix of excluding the non-K features is stronger.
 
-The following plots the individual efficacy measures as boxplots.
+The following gives the ML efficacy scores (286 scores per boxplot).
 
 ![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/07acd5af-137d-4cdc-8f52-5c6ea269bed9)
 
@@ -133,11 +131,11 @@ The following table gives the median ML efficacy scores, and the corresponding S
 | SynDiffix | 0.914 | --- |
 | tonic.ai ** | 0.875 | 1.29 |
 
-> (** tonic.ai is missing some measures)
+> (** tonic.ai median based on 198 measures)
 
-The main take-away here is that mostly.ai, SynDiffix, and gretel.ai all perform reasonably well, with mostly.ai slightly better and gretel.ai slightly worse.
+The main take-away here is that mostly.ai, SynDiffix, and gretel.ai all perform comparably well, with mostly.ai slightly better and gretel.ai slightly worse than SynDiffix.
 
-It is not the case, however, that one method performs consistently better than another. The following is a scatterplot of the individual mostly.ai and SynDiffix ML efficacy scores. The red line simply denotes where the two scores are equivalent (it is not a fitted curve).
+Note that it is not the case that one method performs consistently better than another. The following is a scatterplot of the individual mostly.ai and SynDiffix ML efficacy scores. The red line denotes where the two scores are equivalent (it is not a fitted curve).
 
 ![overviewfig4](https://github.com/diffix/syndiffix/assets/2162345/db330b06-b93f-4b9e-8814-cea2b2f92660)
 
