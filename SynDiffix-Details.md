@@ -94,7 +94,7 @@ Because each individual tree is anonymous, the process of refinement does not we
 
 This added error leads to poorer accuracy with each additional dimension. Furthermore, high-dimension trees, with refinement from each lower-dimension tree, has an exponential scaling problem.
 
-### Partitioning into multiple lower-dimensional tables
+### Partitioning into multiple sub-tables
 
 Because of the reduced accuracy and increased computational cost of high-dimension trees, we need to partition a high-dimension table into multiple smaller-dimension sub-tables, assign microdata, and then stitch the resulting sub-tables back together.
 
