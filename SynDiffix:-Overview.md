@@ -3,11 +3,11 @@
 This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new approach to generating statistically-accurate and strongly anonymous synthetic data from structured data. Compared to existing open-source and proprietary commercial approaches, SynDiffix is
 
 * many times more accurate,
-* has equal or better ML efficacy,
+* has comparable or better ML efficacy,
 * runs at least an order of magnitude faster, and
 * has equal or stronger anonymization.
 
-In addition to existing use cases for synthetic data, these improvements open the door to descriptive analytics use cases, where existing synthetic data products perform poorly. These improvements can also lead to better ease-of-use for test data, better time-series data, among other possibilities.
+In addition to existing use cases for synthetic data, these improvements open the door to descriptive analytics use cases, a use cases where existing synthetic data products are lackluster. These improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
 
 The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
@@ -25,10 +25,9 @@ Data accuracy and ML efficacy are the two most common metrics for evaluating syn
 
 > ** For ML use cases (in this case, full synthesis of real datasets)
 
-
 A common approach to anonymization for the other data products is Generative Adversarial Networks (GAN). Although there are differences in how and to what extent each of these products use GAN, we will refer to them collectively as GAN synthesis.
 
-This much improvement may seem surprising given all of the enthusiasm surrounding GAN synthesis in the last few years. The improvement is possible because SynDiffix takes a fundamentally different approach to anonymization. The two key differences are:
+Such a remarkable improvement may seem surprising given all of the enthusiasm and funding for GAN synthesis in the last few years. The improvement is possible because SynDiffix takes a fundamentally different approach to anonymization. The key differences are:
 
 1. The basic building block of SynDiffix is strongly anonymizing for all data types, utilizing aggregation, generalization, suppression, and noise.
 2. SynDiffix uses a *stopping point* that allows it to more accurately model the underlying data while maintaining strong anonymity.
@@ -36,11 +35,11 @@ This much improvement may seem surprising given all of the enthusiasm surroundin
 
 ## SynDiffix' basic building block is anonymizing
 
-The [basic building block of SynDiffix is anonymizing](syndiffix-details). It generalizes data values, aggregates data into bins, suppresses bins with too few individuals, and adds noise to bins, and then samples from the bins.
+The [basic building block of SynDiffix is anonymizing](syndiffix-details). It generalizes data values, aggregates data into bins, suppresses bins with too few individuals, adds noise to bins, and then samples from the bins.
 
-The basic building blocks of GAN synthesis are sampling from individual columns, and randomly combining column values (using an iterative process to model the statistical properties of the data). When sampling from continuous data, the values themselves are modified because curves are fitted to the data, and sampling if from the curves. When sampling from text or categorical columns, however, the individual values themselves are retained. If these values contain PII (personally identifying information like names or credit card numbers), then anonymity if broken.
+By contrast, the basic building blocks of GAN synthesis are sampling from individual columns, and randomly combining column values (using an iterative process to model the statistical properties of the data). When sampling from continuous data, the values themselves are modified because curves are fitted to the data, and sampling is from the curves. When sampling from text or categorical columns, however, the individual values themselves are retained. If these values contain PII (personally identifying information like names or credit card numbers), then anonymity is broken.
 
-Either GAN synthesis products must themselves implement additional pre/postprocessing mechanisms to protect against these retained values, or users of GAN synthesis must understand this failure mode and preprocess or postprocess data to prevent it. Existing GAN synthesis products that implement additional mechanisms do a good job, but nevertheless fail in rare corner cases.
+To avoid this, either GAN synthesis products must themselves implement additional pre/postprocessing mechanisms to protect against these retained values, or users of GAN synthesis must understand this failure mode and preprocess or postprocess data to prevent it. Existing GAN synthesis products like mostly.ai that implement additional mechanisms do a good job, but nevertheless can still fail in rare corner cases.
 
 ## Better stopping point
 
@@ -48,15 +47,15 @@ All anonymization methods try to be as accurate as possible without revealing pr
 
 Machine learning models that replicate the training data too closely perform poorly because they don't generalize well to test data. GANs therefore have mechanisms for when to stop improving accuracy, relative to the training data, in order to avoid overfitting. Avoiding overfitting happens to also be good for privacy, because the original data is not exactly replicated and therefore re-identification is less likely. 
 
-GAN synthesis exploits this by using one mechanism, overfitting avoidance, to achieve both good data generalization and data anonymity. In other words, the privacy of GAN synthesis is a side effect of the normal overfitting avoidance of GANs.
+GAN synthesis exploits this by using one mechanism, *overfitting avoidance*, to achieve both good data generalization and data anonymity. In other words, the privacy of GAN synthesis is a side effect of the normal overfitting avoidance of GANs.
 
 If the downstream application is descriptive analytics, for instance histograms or basic statistics like average and standard deviation, then the stopping point for avoiding overfitting is more conservative than necessary and data accuracy suffers.
 
-This is illustrated in the following figure. Preprocessing or postprocessing is needed to overcome the above-mentioned weaknesses in the GAN synthesis. If the downstream application is ML modeling, then overfitting avoidance is applied again. If the downstream application is not ML modeling, for instance descriptive analytics, then the overfitting avoidance of GAN synthesis is too conservative and unnecessarily degrades accuracy.
+This is illustrated in the following figure. If the downstream application is ML modeling, then overfitting avoidance is applied again. If the downstream application is not ML modeling, for instance descriptive analytics, then the overfitting avoidance of GAN synthesis is too conservative and unnecessarily degrades accuracy. Note that in any event preprocessing or postprocessing is needed to overcome the above-mentioned privacy weaknesses in the GAN synthesis.
 
 ![overview14](https://github.com/diffix/syndiffix/assets/2162345/d686123c-0e8d-45fd-afce-b818770768a7)
 
-Rather than piggy-backing on a mechanism not designed for privacy per se, SynDiffix automatically applies the classic anonymization mechanisms of generalization, aggregation, suppression, and noise. These mechanisms are applied as needed according to the data itself to maximize data quality while protecting anonymity. For instance, there is more generalization where data is sparse (e.g. the ages of very old people). If the downstream application is ML modeling, then overfitting avoidance can be applied then.
+Rather than piggy-backing on a mechanism not designed for privacy per se, SynDiffix automatically applies the classic anonymization mechanisms of generalization, aggregation, suppression, and noise. These mechanisms are applied as needed according to the data itself to maximize data quality while protecting anonymity. For instance, there is more generalization where data is sparse (e.g. the ages of very old people). If the downstream application is ML modeling, then an appropriate amount of overfitting avoidance can be applied then.
 
 ![overview15](https://github.com/diffix/syndiffix/assets/2162345/b604f1d5-ed49-4f56-873d-10d1afd59399)
 
@@ -73,7 +72,7 @@ While SynDiffix can also operate in a one-size-fits-all mode, it is designed to 
 
 ![overview13](https://github.com/diffix/syndiffix/assets/2162345/0784792d-caee-40b3-b4e0-71d97a7b5002)
 
-If the user wants a histogram of column **A**, then SynDiffix can maximize accuracy for that use case by synthesizing data for only column **A**. If the user wants a predictive ML model targeting column **F**, then SynDiffix can build a table that more accurately captures the relationships between column **F** and other columns. This synthetic data would sacrifice the accuracy of for instance column **A** in order to maximize the predictive power of the ML model.
+If the user wants a histogram of column **A**, then SynDiffix can maximize accuracy for that use case by synthesizing data for only column **A**. If the user wants a predictive ML model targeting column **F**, then SynDiffix can build a table that more accurately captures the relationships between column **F** and other columns. This synthetic data would for instance sacrifice the accuracy of column **A** in order to maximize the predictive power of the ML model.
 
 In principle GAN synthesis could also generate multiple tailored syntheses by removing unnecessary columns before synthesizing. The problem with this is that multiple GAN syntheses of the same data erodes privacy. GAN synthesis uses randomness. Each random synthesized dataset reveals something different about the true data, and enough different views could allow re-identification of some of the true data.
 
@@ -98,16 +97,15 @@ Despite the good performance of this release, we regard SynDiffix as a work in p
 
 Besides quality improvements, SynDiffix' ability to take multiple views of the data without eroding privacy makes it well-suited for adding additional features safely.
 
-An example of this is automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as system/software testing data (without having to manually specify the structure, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). 
+An example of this is automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as system/software testing data (without having to manually specify masking rules, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). 
 
 Among the features that could be safely added to SynDiffix are:
 
 * More datatypes such as geographic and the full spectrum of datetime (currently we support numeric, text, and some datetime).
 * Hierarchical categories.
-* Auto-discovery of constraints between columns (e.g. start time is always less than end time).
 * Better "look and feel" of data (same numeric precision as in original data, good distribution of text lengths, character frequency, and so on).
 * Auto-discovery of structure in text.
 * Accurate reconstruction of time-series data, including time between events and constraints between events (follow-up visit always comes after initial visit).
 * Accurate statistics across the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
-In summary, SynDiffix is already competitive with competitive with existing products where the downstream use case is ML modeling. SynDiffix is already far superior where the downstream use case is descriptive analytics, and likely opens new business cases for descriptive analytics.
+In summary, SynDiffix is already competitive with existing products where the downstream use case is ML modeling. SynDiffix is already far superior where the downstream use case is descriptive analytics, and therefore opens new business cases for descriptive analytics. SynDiffix is better positioned to support advanced features while still maintaining strong anonymity.
