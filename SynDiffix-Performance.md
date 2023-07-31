@@ -133,7 +133,7 @@ The following table gives the median ML efficacy scores, and the corresponding S
 
 > (** tonic.ai median based on 198 measures)
 
-The main take-away here is that mostly.ai, SynDiffix, and gretel.ai all perform comparably well, with mostly.ai slightly better and gretel.ai slightly worse than SynDiffix.
+The main take-away here is that mostly.ai, SynDiffix, and gretel.ai all perform comparably well, with mostly.ai slightly better and gretel.ai slightly worse than SynDiffix. An important caveat here is that these ML efficacy measures require multiple synthesis operations for SynDiffix (one per target column), while they require only one synthesis operation for the other methods.
 
 Note that it is not the case that one method performs consistently better than another. The following is a scatterplot of the individual mostly.ai and SynDiffix ML efficacy scores. The red line denotes where the two scores are equivalent (it is not a fitted curve).
 
