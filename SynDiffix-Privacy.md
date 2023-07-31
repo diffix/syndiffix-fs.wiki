@@ -1,10 +1,10 @@
-## SynDiffix anonymity
+## SynDiffix Privacy
 
-As described [here](syndiffix-method-details), SynDiffix builds on the anonymizing mechanisms of Diffix. All unique values or combinations of unique values are hidden through **aggregation** and **suppression**, **outliers** are suppressed, **noise** is added to prevent users with deep knowledge about parts of the data from making inferences, and these properties persist even with multiple synthesis operations.
+As described [here](syndiffix-details), SynDiffix builds on the anonymizing mechanisms of Diffix. All unique values or combinations of unique values are hidden through **aggregation** and **suppression**, **outliers** are suppressed, **noise** is added to prevent users with deep knowledge about parts of the data from making inferences, and these properties persist even with multiple synthesis operations.
 
-Diffix itself is quite mature, having gone through multiple iterations over six years, been used in demanding commercial settings, been evaluated by Data Protection Officers (DPO) and one Data Protection Authority (DPA) as being GDPR compliant, and having gone through rigorous internal privacy analyses as well as two bounty programs.
+Diffix itself is quite mature, having gone through multiple iterations over six years, been used in demanding commercial settings, been evaluated by Data Protection Officers (DPO) and one Data Protection Authority (DPA) as being GDPR compliant.
 
-There have been ongoing thorough analyses of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. A complete description and privacy analysis of the Elm version of Diffix is documented in [this ArXiv paper](https://arxiv.org/abs/2201.04351). The anonymity criteria used in this analysis is the same as those defined by [EU Article 29 Data Protection Working Party Opinion on Anonymization Techniques](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf), singling-out, linkability, and inference.
+There have been ongoing rigorous analyses of Diffix vulnerabilities, including two bounty programs, and at this time no effective attacks are known. A complete description and privacy analysis of the Elm version of Diffix is documented in [this ArXiv paper](https://arxiv.org/abs/2201.04351). The anonymity criteria used in this analysis is the same as those defined by [EU Article 29 Data Protection Working Party Opinion on Anonymization Techniques](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf); singling-out, linkability, and inference.
 
 ## GAN synthesis anonymity
 
@@ -12,15 +12,15 @@ Whereas the core anonymization mechanisms of SynDiffix are aggregation, suppress
 
 Note in particular that individual sampled values are released in the synthetic data. There is a danger of privacy loss when the sampled values are unique to individuals. Doing so violates the letter of the EU Article 29 *singling-out* criteria. If the sampled values are PII (e.g. email addresses or credit card numbers) then privacy is violated in practice.
 
-If a column contains continuous values, then the values are protected because GAN synthesis fits curves to the value distributions, and samples from the curves not the actual values. If on the other hand a column contains categorical or text values, then the actual values are sampled and released in the output.
+If a column contains continuous values, then the values are protected because GAN synthesis fits curves to the value distributions, and samples from the curves rather than the actual values. If on the other hand a column contains categorical or text values, then the actual values are sampled and released in the output.
 
 To deal with this, GAN synthesis products require additional mechanisms to remove or mask PII. Datacebo (CTGAN), gretel.ai, and tonic.ai provide tools to transform or mask PII or other sensitive data columns. So long as these tools are used correctly, these products are strongly anonymous.
 
-Mostly.ai more deeply integrates these protections into its product. Like SynDiffix, it has the notion of a *protected entity* (see [this article](syndiffix-method-details)). It is able to detect when values unique to individual protected identities are being released, and masks those values. This makes mostly.ai less susceptible to accidental PII release. Also like SynDiffix, it does require that the column that contains the identifiers for protected entities is properly configured. If it is not, then PII is not protected.
+Mostly.ai more deeply integrates these protections into its product. Like SynDiffix, it has the notion of a *protected entity* (see [this article](syndiffix-details)). It is able to detect when values unique to individual protected identities are being released, and masks those values. This makes mostly.ai less susceptible to accidental PII release compared to the other GAN synthesis methods. Also like SynDiffix, it does require that the column that contains the identifiers for protected entities is properly configured. If it is not, then PII is not protected.
 
 ### Another GAN synthesis weaknesses (rare)
 
-PII leakage is not the only limitation of GAN synthesis that requires additional mechanisms to protect against. In extremely rare cases, it is theoretically possible to make inferences about individuals in event datasets like time-series data. Because these cases are rare, we don't believe that they constitute a meaningful risk. Nevertheless, we mention them here to emphasize the fact that SynDiffix anonymization is fundamentally more sound than GAN synthesis.
+PII leakage is not the only limitation of GAN synthesis that requires additional mechanisms to protect against. In rare cases, it is possible to make inferences about individuals in event datasets like time-series data. Because these cases are rare, we don't believe that they constitute a meaningful risk. Nevertheless, we mention them here to emphasize the fact that SynDiffix anonymization is fundamentally more sound than GAN synthesis.
 
 Because of sampling, if a unique value appears in the synthetic data, one cannot tell if the value is unique in the original data because some samples may have been missed. Likewise because of random assignment of value combinations, one cannot tell if a unique combination of values appears in the original data or not.
 
@@ -30,15 +30,15 @@ Put another way, GAN synthesis alone cannot tell if a repeated value (e.g. 1000 
 
 Consider a case where an attacker knows the statistical distribution of a certain attribute (e.g. education level). Without additional protections, an event outlier (a protected entity with an extreme number of rows) would artificially raise the count for its education level. The education level of the event outlier could then be inferred as being the attribute value that most exceeds the expected value.
 
-Mostly.ai protects against this with a feature they call **[Extreme Sequence Length Protection](https://mostly.ai/synthetic-data-platform/features)**. This feature identifies event outliers as a preprocessing step and removes them from the dataset.
+Mostly.ai protects against this with a feature they call **[Extreme Sequence Length Protection](https://mostly.ai/synthetic-data-platform/features)**. This feature identifies event outliers from the whole dataset as a preprocessing step and removes them from the dataset.
 
 The other GAN synthesis products in this article do not identify protected entities, and therefore cannot identify event outliers. We demonstrated this attack on CTGAN using simulated datasets, and assume that it would work on the other GAN synthesis products other than mostly.ai.
 
-Because mostly.ai checks for this globally, it can miss cases where a protected entity does not have an extreme number of rows relative to the full dataset, but does have an extreme number of rows relative to a portion of the dataset. Imagine, for instance, a medical dataset covering multiple hospitals, where a protected entity has an extreme number of rows relative to a given hospital, but not relative to protected entities in other hospitals. One might be able to infer an attribute of that user by looking at synthetic data for that hospital. We could reliably run this attack against mostly.ai using simulated datasets.
+Because mostly.ai checks for this globally, it can miss cases where a protected entity does not have an extreme number of rows relative to the full dataset, but does have an extreme number of rows relative to a portion of the dataset. Imagine, for instance, a medical dataset covering multiple hospitals, where a protected entity has an extreme number of rows relative to a given hospital, but not relative to protected entities in other hospitals. One might be able to infer an attribute of that user by looking at synthetic data for that hospital. Indeed we could reliably run this attack against mostly.ai using simulated datasets.
 
-SynDiffix has an analogous protection mechanism, flattening. Flattening, however, is applied at every bin generated by SynDiffix. As a result, a correctly configured SynDiffix is not vulnerable to any form of this attack.
+SynDiffix has an analogous protection mechanism; flattening. Flattening, however, is applied at every bin generated by SynDiffix. As a result, a correctly configured SynDiffix is not vulnerable to any form of this attack.
 
-We wish to stress that this **does not** mean that GAN synthesis is anonymous practically speaking. The probability that a user might run this attack for malicious purposes is exceedingly small. Such a thing would require:
+We wish to stress that this **does not** mean that GAN synthesis not is anonymous practically speaking. The probability that a user might run this attack for malicious purposes is exceedingly small. Such a thing would require:
 
 1. That the dataset has the condition (rare).
 2. That a user would know that the conditions exists and the identity of the associated data subject (rare, requires knowledge of both the data subjects number of rows and the fact that all other data subjects do not have a large number of rows).
@@ -52,7 +52,7 @@ That all these conditions would exist even once seems remote, much less exist of
 
 When used correctly, SynDiffix and all of the GAN synthesis products have very strong anonymity.
 
-In support of this statement, we use the [Anonymeter](https://github.com/statice/anonymeter) tool to measure privacy. Anonymeter works by running attacks against the synthesized data and reporting how effective they are relative to a statistical baseline. We ran singling-out and inference attacks, which are two of the three GDPR criteria for anonymity (the third being linkability, which doesn't apply well to this setting).
+In support of this statement, we use the [Anonymeter](https://github.com/statice/anonymeter) tool to measure privacy. Anonymeter works by running attacks against the synthesized data and reporting how effective they are relative to a statistical baseline. We ran singling-out and inference attacks, which are two of the three GDPR criteria for anonymity.
 
 The Anonymeter privacy risk score is a measure of the attack's precision over that of a statistical baseline. For example, suppose that the attack is trying to infer sex, and the dataset has 50% males and females. If the attack has 70% precision, then this is an improvement of 0.4 over the baseline of 50%.
 
