@@ -82,6 +82,27 @@ To take advantage of tailored syntheses, the developers of GAN synthesis would e
 
 SynDiffix doesn't have this problem. A key innovation of SynDiffix is *sticky noise*. The same noise value is applied to data each time it is released. Multiple syntheses of the same data doesn't erode privacy because the underlying noise is the same each time. SynDiffix is designed to remain anonymous even in use cases where a query interface to SynDiffix is open to the public.
 
+## Versatile as well as accurate
+
+The explicit nature of SynDiffix anonymization not only leads to better accuracy, it also makes SynDiffix more versatile because anonymization is deeply integrated into the synthesis process, rather than applied as an afterthought before or after synthesis.
+
+An example of this is SynDiffix' ability to handle multiple different protected entities. Many datasets have different types of entities that need privacy protection. For instance, in a medical database, it may be necessary to protect patients and doctors. In a banking transaction database, it may be necessary to protect both the sender and recipient. In an education database, it may be necessary to protect both students and individual institutions.
+
+SynDiffix allows for the configuration of multiple protected entities. Because the anonymization mechanisms are explicit in deeply integrated, SynDiffix is able to suppress and add noise corresponding to all protected entities.
+
+SynDiffix' anonymization also makes it easier to safely add new features in the future.
+
+One of many examples of this would be automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as system/software testing data (without having to manually specify masking rules, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). 
+
+Among the features that could be safely added to SynDiffix are:
+
+* More datatypes such as geographic and the full spectrum of datetime (currently we support numeric, text, and some datetime).
+* Hierarchical categories.
+* Better "look and feel" of data (same numeric precision as in original data, good distribution of text lengths, character frequency, and so on).
+* Auto-discovery of structure in text.
+* Accurate reconstruction of time-series data, including time between events and constraints between events (follow-up visit always comes after initial visit).
+* Accurate statistics across the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
+
 ## For more information
 
 * The Github repository for SynDiffix is [here](https://github.com/diffix/syndiffix).
@@ -94,18 +115,5 @@ SynDiffix doesn't have this problem. A key innovation of SynDiffix is *sticky no
 The [open source release](https://github.com/diffix/syndiffix) of SynDiffix is meant primarily as a proof-of-concept implementation for testing purposes. It lacks features like robust handling of different datetime formats and ease-of-use.
 
 Despite the good performance of this release, we regard SynDiffix as a work in progress. We are still rapidly innovating. For instance, the prior release of 2 months ago had half the ML efficacy of mostly.ai. Now we are at parity and expect substantial improvements in the coming months.
-
-Besides quality improvements, SynDiffix' ability to take multiple views of the data without eroding privacy makes it well-suited for adding additional features safely.
-
-An example of this is automatically capturing the structure of a text column while ensuring anonymity. One good reason for doing this is to make synthetic data more realistic as system/software testing data (without having to manually specify masking rules, as is typical today). In principle, SynDiffix could run anonymized queries over text properties, like substrings, string lengths, and frequency of characters. In this way, SynDiffix could automatically discover structure like the part of the credit card that identifies the carrier, and represent that structure statistically (i.e. more Visa numbers than American Express). 
-
-Among the features that could be safely added to SynDiffix are:
-
-* More datatypes such as geographic and the full spectrum of datetime (currently we support numeric, text, and some datetime).
-* Hierarchical categories.
-* Better "look and feel" of data (same numeric precision as in original data, good distribution of text lengths, character frequency, and so on).
-* Auto-discovery of structure in text.
-* Accurate reconstruction of time-series data, including time between events and constraints between events (follow-up visit always comes after initial visit).
-* Accurate statistics across the protected entity population (e.g. what fraction of individuals are responsible for 90% of violent crime).
 
 In summary, SynDiffix is already competitive with existing products where the downstream use case is ML modeling. SynDiffix is already far superior where the downstream use case is descriptive analytics, and therefore opens new business cases for descriptive analytics. SynDiffix is better positioned to support advanced features while still maintaining strong anonymity.
