@@ -157,4 +157,12 @@ The following table gives the median elapsed time improvement of SynDiffix over 
 
 Across datasets sets of different sizes and shapes, SynDiffix is consistently an order of magnitude faster than mostly.ai, and two orders of magnitude faster than CTGAN.
 
-> (It is on our TODO list to add memory usage measures.)
+## Missing measures
+
+There are additional measures that would be useful.
+
+Regarding data quality, it would be useful to directly measure various statistical properties like average, standard deviation, correlation, confidence intervals, and so on.
+
+Regarding ML, it would be useful to measure the effectiveness of synthetic data for specific applications.
+
+It would also be useful to measure memory usage.
