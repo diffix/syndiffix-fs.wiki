@@ -40,9 +40,9 @@ A key characteristic of Diffix is that it recognizes which rows are associated w
 
 These mechanisms are deployed with a goal towards minimizing the amount of distortion while still providing strong anonymity protection. [This paper](https://arxiv.org/abs/2201.04351) describes in detail how we determine how much distortion is enough. The anonymity criteria used in this analysis is the same as those defined by [EU Article 29 Data Protection Working Party Opinion on Anonymization Techniques](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf), singling-out, linkability, and inference.
 
-The average suppression threshold can be as low as four protected entities.
+The average suppression threshold can be as low as four protected entities while still providing strong anonymity.
 
-The (normally distributed) noise for aggregates with one protected entity per row can have a standard deviation as low as two.
+The (normally distributed) noise for aggregates with one protected entity per row can have a standard deviation as low as two while still providing strong anonymity.
 
 In other words, Diffix can drill quite deeply into the data while still providing strong anonymity.
 
@@ -61,11 +61,11 @@ At the core of SynDiffix are two main operations:
 1. Automate the process of **finding good aggregates** so that the user doesn't have to do it. The discovered aggregates strike a good balance between precision and distortion, and are more precise where data is dense. This is done both for individual columns and combinations of columns. Diffix anonymization mechanisms are applied to these aggregates (suppression is enforced, sticky noise is added, and so on).
 2. **Generate microdata** from the aggregates by assigning values within the range defined by the aggregates.
 
-The first operation doesn't scale well with the number of columns. When using SynDiffix for descriptive analytics, this is not an issue because normally descriptive analytics is limited to a relatively small number of columns. For ML use cases or use cases where for whatever reason the user wants to create synthetic data with a lot of tables, scaling is an issue.
+The first operation doesn't scale well with the number of columns. When using SynDiffix for descriptive analytics, this is not an issue because normally descriptive analytics is limited to a relatively small number of columns. For ML use cases or use cases where for whatever reason the user wants to create synthetic data with a lot of columns, scaling is an issue.
 
- To deal with this, the find-aggregates-generate-microdata functions are embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension tables. It finds aggregates and generates microdata for each of the lower-dimension tables, and then stitches the microdata tables together to create the complete synthetic data table.
+ To deal with this, the find-aggregates-generate-microdata process described above is embedded in a higher-level process that partitions a high-dimension (many columns) table into multiple lower-dimension sub-tables. It finds aggregates and generates microdata for each of the sub-tables, and then stitches the microdata tables together to create the complete synthetic data table.
 
-![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/a80e2c15-f2fd-45e0-8436-c99f8b27208b)
+![overviewfig8](https://github.com/diffix/syndiffix/assets/2162345/9328c0e5-a0a1-40cb-8ea1-e3f887edab6b)
 
 ### Finding good aggregates
 
@@ -75,8 +75,7 @@ The range of the root node in the tree is set to the smallest snapped power-of-t
 
 The tree is truncated when either the count (number of rows) in a node falls below a threshold, or a node would be suppressed according to Diffix anonymity rules. Note that these binary trees are not balanced. They are deeper and more precise where data is denser. This allows us to maximize precision while adhering to Diffix anonymization rules. This is illustrated in the following figure.
 
-![overviewfig9](https://github.com/diffix/syndiffix/assets/2162345/df74feed-a734-4518-a844-17e2836414cd)
-
+![overviewfig9](https://github.com/diffix/syndiffix/assets/2162345/58bb1311-d1a7-4e4d-9449-e10fc29942d1)
 
 Because the offset and range of the root node is snapped to a power of two, and all subsequent nodes in the tree are halves of the parent node, any given data point appears in only a relatively small number of distinct offset/range bins. The noise associated with each such bin is sticky (always the same), and each such bin is always populated with at least a few other protected entities. As a result, no matter how many syntheses a given data point participates in, its real exposure is limited to a small number of bins.
 
@@ -84,7 +83,7 @@ To discover good aggregates for a pair of columns (two dimensions), a 4-branch t
 
 In order to assign values proportional to the 2-dimensional aggregates, but with better precision than the 2-dimensional aggregate allows by itself, we use information from both the 2-dimensional tree and the corresponding 1-dimensional trees. This is illustrated in the example below.
 
-![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/9d8d2e8b-12dc-4346-a537-8664dc10f312)
+![overviewfig7](https://github.com/diffix/syndiffix/assets/2162345/8f19e0c1-42fb-49b6-aab5-55ceba0ccbf8)
 
 This figure shows portions of a 2-dimensional tree for columns C1 and C2, and the corresponding 1-dimensional trees for C1 and C2. We know from the 2-dimensional node on the left that we want to assign 42 rows (noisy count) to C1 range 0-4, and C2 range 24-32. In the absence of information from the 1-dimensional trees, one could simply assign values uniformly across the two ranges. However, from the C1 tree, we can see that values are assigned to range 0-2 with higher probability (76%) than to range 2-4 (24%). Likewise we learn from the C2 tree that assignments to C2 range 24-28 are more likely than to 28-32. We can therefore use the more precise 1-dimensional information to *refine* the 2-dimensional node into four 2-dimensional nodes with better precision.
 
