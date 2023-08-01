@@ -7,7 +7,7 @@ This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new 
 * runs at least an order of magnitude faster, and
 * has equal or stronger anonymization.
 
-In addition to existing use cases for synthetic data, these improvements open the door to descriptive analytics use cases, a use cases where existing synthetic data products are lackluster. These improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
+In addition to existing ML-oriented use cases for synthetic data, these improvements enable descriptive analytics use cases: histograms and heatmaps, basic statistics like average, standard deviation, percentiles, correlations, confidence bounds, and so on. Current synthetic data products do not make descriptive analytics a priority and are lackluster at best. These improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
 
 The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
@@ -19,7 +19,7 @@ Data accuracy and ML efficacy are the two most common metrics for evaluating syn
 | Column-pair data accuracy* | 250x better | 19x better | 25x better | 15x better |
 | ML Efficacy** | 2x better | 4% worse | 5% better | 29% better |
 | Execution time | 300x faster | 16x faster | 111x faster | (not reported) |
-| Privacy properties | more robust | equivalent | more robust | more robust |
+| Privacy | more robust | equivalent | more robust | more robust |
 
 > \* For descriptive analytics use cases (in this case, synthetic data with two columns)
 
