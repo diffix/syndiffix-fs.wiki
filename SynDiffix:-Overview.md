@@ -7,7 +7,7 @@ This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new 
 * runs at least an order of magnitude faster, and
 * has equal or stronger anonymization.
 
-In addition to existing ML-oriented use cases for synthetic data, these improvements enable descriptive analytics use cases: histograms and heatmaps, basic statistics like average, standard deviation, percentiles, correlations, confidence bounds, and so on. Current synthetic data products do not make descriptive analytics a priority and are lackluster at best. These improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
+In addition to existing ML-oriented use cases for synthetic data, these improvements enable descriptive analytics use cases: histograms and heatmaps, basic statistics like average, standard deviation, percentiles, correlations and other statistical tests, and so on. Current synthetic data products do not make descriptive analytics a priority and are lackluster at best. SynDiffix' improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
 
 The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
 
