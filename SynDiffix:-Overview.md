@@ -1,6 +1,6 @@
 # SynDiffix: Better synthetic data from smarter anonymization
 
-This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new approach to generating statistically-accurate and strongly anonymous synthetic data from structured data. Compared to existing open-source and proprietary commercial approaches, SynDiffix is
+This article introduces **SynDiffix**, a new approach to generating statistically-accurate and strongly anonymous synthetic data from structured data. Compared to existing open-source and proprietary commercial approaches, SynDiffix is
 
 * many times more accurate,
 * has comparable or better ML efficacy,
@@ -9,7 +9,7 @@ This article introduces [SynDiffix](https://github.com/diffix/syndiffix), a new 
 
 In addition to existing ML-oriented use cases for synthetic data, these improvements enable descriptive analytics use cases: histograms and heatmaps, basic statistics like average, standard deviation, percentiles, correlations and other statistical tests, and so on. Current synthetic data products do not make descriptive analytics a priority and are lackluster at best. SynDiffix' improvements can also lead to better ease-of-use for test data and better time-series data, among other possibilities.
 
-The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. SynDiffix is developed by MPI-SWS and [Open Diffix](https://open-diffix.org).
+The underlying anonymization mechanisms for SynDiffix are based on [Diffix](https://arxiv.org/abs/2201.04351), which was co-developed by the former [Aircloak GmbH](https://aircloak.com) and the [Max Planck Institute for Software Systems](https://mpi-sws.org) (MPI-SWS) and used in commercial settings. Diffix generates aggregate (tabular) data, while SynDiffix generates synthetic data (microdata).  Both are currently developed as open source by MPI-SWS and [Open Diffix](https://open-diffix.org), which has released a [reference implementation of SynDiffix](https://github.com/diffix/syndiffix), and a [PostgreSQL implementation of Diffix](https://github.com/diffix/pg_diffix).
 
 Data accuracy and ML efficacy are the two most common metrics for evaluating synthetic data. The following table shows how the median scores for SynDiffix compare to several prominent open source and proprietary synthetic data products over a variety of datasets.
 
