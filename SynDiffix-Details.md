@@ -79,6 +79,12 @@ The tree is truncated when either the count (number of rows) in a node falls bel
 
 Because the offset and range of the root node is snapped to a power of two, and all subsequent nodes in the tree are halves of the parent node, any given data point appears in only a relatively small number of distinct offset/range bins. The noise associated with each such bin is sticky (always the same), and each such bin is always populated with at least a few other protected entities. As a result, no matter how many syntheses a given data point participates in, its real exposure is limited to a small number of bins.
 
+For example, consider a single cell in an `age` column with value `age=21`. Because of snapping, the cell can appear in at most 8 bins. For any given synthesis operation, the bin selected depends on how dense the data is. For instance, if combined with `marital_status=’divorced’`, the `age=21` cell may appear in a larger bin than when combined with `marital_status=’single’`.
+
+![overviewfig11](https://github.com/diffix/syndiffix/assets/2162345/f184de62-aab3-4670-a7b3-18da1d0e0a03)
+
+This use of snapping, sticky noise, and truncation is analogous to the query budget in Differential Privacy. Both mechanisms serve to limit the exposure of data.
+
 To discover good aggregates for a pair of columns (two dimensions), a 4-branch tree is built. At each branch, the range of each column is cut in half. The same truncation rules are applied to the 2-dimension tree. As a result, the tree is not as deep as the corresponding 1-dimensional trees, and is therefore less precise.
 
 In order to assign values proportional to the 2-dimensional aggregates, but with better precision than the 2-dimensional aggregate allows by itself, we use information from both the 2-dimensional tree and the corresponding 1-dimensional trees. This is illustrated in the example below.
