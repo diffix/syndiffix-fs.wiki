@@ -100,6 +100,8 @@ From this we see that a very small difference in the quality score represents a 
 
 > TODO: These SDMetrics quality scores are overly compressed into the high end, which is perhaps good for marketing but not ideal for understanding data quality. May consider using other measures.
 
+[This article](https://github.com/diffix/syndiffix/wiki/SynDiffix-NYC-Taxi-Example) compares SynDiffix, CTGAN, and mostly.ai synthesized over one day of the New York City taxi data.
+
 ### ML Efficacy
 
 The value of a given synthetic dataset for ML modeling depends on a variety of factors. For instance, the amount of predictive precision need for the target application, the type of ML model used, and so on. Taking all of these factors into account is not feasible for this initial study. Rather, we simply try for a fair comparison between the different methods.
