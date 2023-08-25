@@ -114,7 +114,7 @@ For SynDiffix, this feature selection improved the median from 0.903 to 0.920, w
 
 The following gives the ML efficacy scores (286 scores per boxplot).
 
-![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/07acd5af-137d-4cdc-8f52-5c6ea269bed9)
+![overviewfig3](https://github.com/diffix/syndiffix/assets/2162345/06ea0683-ae85-4ac9-9ad9-e8928ade6d4d)
 
 The `noAnon` synMethod gives the scores for ML measures on the original data. This shows roughly the best expected ML scores against which the synthetic data methods can be compared. Note that some of the measures on the original data have scores lower than 0.7. This is because some of the ML scores using only K features are worse than the corresponding score without K features (although on average the ML scores with only K features are better).
 
@@ -126,14 +126,11 @@ The following table gives the median ML efficacy scores, and the corresponding S
 
 | Method | Median ML efficacy | ML efficacy improvement |
 | --- | --- | --- |
-| CTGAN | 0.822 | 2.06 |
-| gretel.ai | 0.909 | 1.05 |
+| CTGAN | 0.822 | 2.13 |
+| gretel.ai | 0.909 | 1.07 |
 | mostly.ai | 0.916 | -1.04 |
-| noAnon | 0.928 | -1.21 |
+| noAnon | 0.928 | -1.26 |
 | SynDiffix | 0.914 | --- |
-| tonic.ai ** | 0.875 | 1.29 |
-
-> (** tonic.ai median based on 198 measures)
 
 The main take-away here is that mostly.ai, SynDiffix, and gretel.ai all perform comparably well, with mostly.ai slightly better and gretel.ai slightly worse than SynDiffix. An important caveat here is that these ML efficacy measures require multiple synthesis operations for SynDiffix (one per target column), while they require only one synthesis operation for the other methods.
 
