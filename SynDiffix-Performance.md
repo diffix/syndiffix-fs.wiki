@@ -1,16 +1,16 @@
 ## Performance of SynDiffix
 
-This section compares the performance of SynDiffix with one open source implementation of GAN synthesis, CTGAN, and three proprietary commercial products, [gretel.ai](https://gretel.ai), [mostly.ai](https://mostly.ai), and [tonic.ai](https://tonic.ai).
+This section compares the performance of SynDiffix with one open source implementation of GAN synthesis, CTGAN, and three proprietary commercial products, [gretel.ai](https://gretel.ai), [mostly.ai](https://mostly.ai), and [Synthpop](https://synthpop.org.uk/).
 
 ### Synthesis methods
 
 We use the open source [SDV (Synthetic Data Vault)](https://docs.sdv.dev/sdv/) [implementation of CTGAN](https://docs.sdv.dev/sdv/single-table-data/modeling/synthesizers/ctgansynthesizer) from [Datacebo](https://datacebo.com). Note that we also tested other synthesizers from SDV, including Gaussian Copula, Copula GAN, and TVAE. We found CTGAN to be consistently the best of these (with TVAE a close second), and so show only results for CTGAN.
 
-The three proprietary methods were chosen primarily because they are prominent venders in the commercial market. Between them they have around $100M in funding. Each service was run with the default settings. For tonic.ai, we used their Data Science Mode (which allows CSV input/output), but were unable to run some of the real networks on tonic.ai because of failures. In addition, tonic.ai Data Science Mode did not provide elapsed time information.
+The two proprietary methods were chosen primarily because they are prominent venders in the commercial market. Each service was run with the default settings. Synthpop was selected because it has seen significant academic usage, and because it represents a different technology base.
 
-CTGAN and SynDiffix were executed on the same hardware. The commercial systems were run on their servers.
+CTGAN, SynDiffix, and Synthpop were executed on the same hardware. The commercial systems were run on their servers.
 
-> Note that we also did initial comparisons against the [synthpop](https://synthpop.org.uk/index.html) R package for synthetic data using the non-parametric CART method. While the utility of synthpop is very good, it has not really been designed for strong anonymity by [GDPR criteria](https://ec.europa.eu/justice/article-29/documentation/opinion-recommendation/files/2014/wp216_en.pdf). We found cases of high-confidence singling-out and inference. Since we are interested only in methods with strong anonymization, we chose not to include synthpop in our analysis.
+Synthpop was run with `method = 'cart'` (the default), `smoothing = 'spline'`, `cart.minbucket = 5`, and `maxfaclevels = 500000`. The smoothing prevented Synthpop from directly placing sampled values into the synthetic data (which would break anonymity for columns with unique values). `maxfaclevels` was set to allow Synthpop to run for columns with many distinct values. Column order matters with Synthpop. We ordered the columns from least to highest cardinality.
 
 ### Datasets
 
@@ -75,20 +75,20 @@ This table gives the median marginals and pairs overall quality scores.
 
 | Method | Marginal Data Quality | Pairs Data Quality |
 | --- | --- | --- |
-| CTGAN | 0.958 | 0.880 |
-| gretel.ai | 0.941 | 0.988 |
-| mostly.ai | 0.984 | 0.990 |
-| SynDiffix | 0.997 | 0.9995 |
-| tonic.ai | 0.979 | 0.993 |
+| CTGAN | 0.958 | 0.950 |
+| gretel.ai | 0.942 | 0.988 |
+| mostly.ai | 0.983 | 0.992 |
+| SynDiffix | 0.996 | 0.9994 |
+| Synthpop | 0.991 | 0.998 |
 
 We can compute the improvement in accuracy of one method over another as how much closer it is to a perfect score. So for instance 0.99 is 2x more accurate than 0.98, and 0.995 is 4x more accurate than 0.98. This measure is computed as `(1 - lower_score) / (1 - higher_score)`. The following table gives the quality improvement of SynDiffix over the other methods.
 
 | Method | Marginals Improvement | Pairs Improvement |
 | --- | --- | --- |
-| CTGAN | 14x | 249x |
-| gretel.ai | 19x | 25x |
-| mostly.ai | 5x | 19x |
-| tonic.ai | 7x | 15x |
+| CTGAN | 12x | 79x |
+| gretel.ai | 16x | 19x |
+| mostly.ai | 5x | 13x |
+| Synthpop | 2.6x | 3x |
 
 In all of these measures, we see that SynDiffix is far more accurate than the other methods.
 
@@ -118,7 +118,7 @@ The following gives the ML efficacy scores (286 scores per boxplot).
 
 The `noAnon` synMethod gives the scores for ML measures on the original data. This shows roughly the best expected ML scores against which the synthetic data methods can be compared. Note that some of the measures on the original data have scores lower than 0.7. This is because some of the ML scores using only K features are worse than the corresponding score without K features (although on average the ML scores with only K features are better).
 
-Note also that scores for tonic.ai are not shown because there is too much missing data for tonic.ai. For the scores we do have, tonic.ai falls somewhere between gretel.ai and CTGAN (see table below).
+Note also that scores for Synthpop are not shown because there is too much missing data. For the scores we do have, Synthpop is very close to SynDiffix.
 
 Note finally that there are a few very bad scores in all of the methods (including noAnon). We suspect that at least a few of these are due to measurement quirks, but we have not yet chased them down.
 
