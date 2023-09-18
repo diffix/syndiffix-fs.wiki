@@ -13,17 +13,19 @@ The underlying anonymization mechanisms for SynDiffix are based on [Diffix](http
 
 Data accuracy and ML efficacy are the two most common metrics for evaluating synthetic data. The following table shows how the median scores for SynDiffix compare to several prominent open source and proprietary synthetic data products over a variety of datasets.
 
-| | [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) | [mostly.ai](https://mostly.ai/) | [gretel.ai](https://gretel.ai/) | [tonic.ai](https://www.tonic.ai/) |
+| | [CTGAN](https://arxiv.org/pdf/1907.00503.pdf) | [mostly.ai](https://mostly.ai/) | [gretel.ai](https://gretel.ai/) | [Synthpop](https://synthpop.org.uk/) |
 | --- | --- | --- | --- | --- |
-| Single-column data accuracy* | 14x better | 5x better | 19x better | 7x better |
-| Column-pair data accuracy* | 250x better | 19x better | 25x better | 15x better |
-| ML Efficacy** | 2x better | 4% worse | 7% better | --- |
-| Execution time | 300x faster | 16x faster | 111x faster | (not reported) |
-| Privacy | more robust | equivalent | more robust | more robust |
+| Single-column data accuracy* | 12x better | 5x better | 16x better | 2.6x better |
+| Column-pair data accuracy* | 79x better | 13x better | 19x better | 3x better |
+| ML Efficacy** | 2x better | 4% worse | 7% better | 4% worse *** |
+| Execution time | 300x faster | 16x faster | 111x faster | 24% slower |
+| Privacy | more robust | equivalent | more robust | much more robust |
 
 > \* For descriptive analytics use cases (in this case, synthetic data with two columns)
 
 > ** For ML use cases (in this case, full synthesis of real datasets)
+
+> *** Some results missing for Synthpop
 
 A common approach to anonymization for the other data products is Generative Adversarial Networks (GAN). Although there are differences in how and to what extent each of these products use GAN, we will refer to them collectively as GAN synthesis.
 
@@ -106,7 +108,7 @@ Among the features that could be safely added to SynDiffix are:
 ## For more information
 
 * The Github repository for SynDiffix is [here](https://github.com/diffix/syndiffix).
-* [This article](syndiffix-performance) gives the details of the performance measures for the five methods; SynDiffx, CTGAN, gretel.ai, mostly.ai, and tonic.ai.
+* [This article](syndiffix-performance) gives the details of the performance measures for the five methods; SynDiffx, CTGAN, gretel.ai, mostly.ai, and Synthpop.
 * [This article](syndiffix-privacy) presents measures of anonymity for the 5 methods, and describes corner cases where some of the methods fail to protect privacy.
 * [This article](syndiffix-details) describes how SynDiffix operates in more detail.
 
