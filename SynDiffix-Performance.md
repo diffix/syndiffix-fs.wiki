@@ -69,7 +69,7 @@ A fundamental characteristic of any data anonymization is that increasing the nu
 
 The following figure gives the marginals and pairs data quality for all five methods. This is a standard Seaborn boxplot with 0, 25, 50, 75, and 100 percentile ticks plus outliers. The marginals and pairs measures were taken using the SDMetrics library for [quality reports](https://docs.sdv.dev/sdmetrics/reports/quality-report/single-table-api). The measures are for the *overall* marginals and pairs quality scores from SDMetrics.
 
-![overviewfig1](https://github.com/diffix/syndiffix/assets/2162345/55e59462-5963-4c4a-94a9-a350e06b6ba3)
+![image](https://github.com/diffix/syndiffix/assets/2162345/e4525e9a-75bd-4dc1-948f-39d6e83287f5)
 
 This table gives the median marginals and pairs overall quality scores.
 
