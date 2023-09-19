@@ -2,7 +2,7 @@
 
 Each year, New York City publishes data for every taxi ride. There is one row per ride. The columns include start and end time, start and end location, fare, number of passengers, driver number and taxi number among others.
 
-We synthesized one day of this data using SynDiffix, mostly.ai, and CTGAN. We synthesized three columns, `trip start time`, `trip start latitude`, and `trip start longitude`. There were 1,048,575 rides in total. As SynDiffix is currently designed, it automatically generates the same number of rides as the original data (plus noise, which is this case was -2, or 1,048,573 rides). We requested that CTGAN and mostly.ai generate the same number of rides. (Initially mostly.ai only produced 1M rows of data, so we requested an additional 48,575 rides.)
+We synthesized one day of this data using SynDiffix, mostly.ai, and CTGAN. We synthesized four columns, `trip start time`, `trip start latitude`, and `trip start longitude`, and `hour`. There were 1,048,575 rides in total. As SynDiffix is currently designed, it automatically generates the same number of rides as the original data (plus noise, which is this case was -2, or 1,048,573 rides). We requested that CTGAN and mostly.ai generate the same number of rides. (Initially mostly.ai only produced 1M rows of data, so we requested an additional 48,575 rides.)
 
 The following displays a large portion of NYC as a heatmap of the number of ride pickup locations for a single hour. Heatmap boxes are excluded when the number of rides is less than 5.
 
